@@ -33,6 +33,8 @@ MA.vid = {
   g3: [V("slVbLE_VPeE", "How to make a swami gimmick short finger nails / under nail writer", "The Ginger Ninja")],
   h4: [V("NVx9xfOl10o", "Magic Square Tutorial", "Mismag822 - The Card Trick Teacher"), V("xrGoBSsEhbY", "Instant Magic Square Performance", "CrashMagic")],
   n1: [V("1soO3SBJz80", "The Beginner's Guide To Mentalism", "Unbiased Magic Reviews")],
+  q0: [V("1soO3SBJz80", "The Beginner's Guide To Mentalism", "Unbiased Magic Reviews")],
+  q1: [V("HCpx62t0qkc", "#57 Mentalism Center Tear + Tutorial ! איך לעשות קסמים במנטליזם קריעה, שריפה וקריאה + הסבר", "Card Control"), V("38vgbvhsA9o", "Center Tear Teach In, Part 1", "Lee Earle")],
   n2: [V("ZrbAGTnSQHE", "Equivo-QUE? Magician's Choice + Branching | Advice for Magicians", "OBrienMagic"), V("5M_pu1flS04", "How to do magicians choice.", "Martin The Legend")]
 };
 

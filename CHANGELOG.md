@@ -41,13 +41,13 @@ the effect → curtain → method structure, both languages and the stored progr
 ### 4. Video
 
 - New file `js/media.js`. Each video has an ID, the title and the channel exactly as YouTube's oEmbed endpoint
-  returned them on 2026-12-18. Of 81 stored IDs: 66 kept (28 lessons), 4 removed because they are gone or block embedding,
-  11 removed because the title does not name the lesson's technique.
+  returned them on 2026-12-18. Of 81 stored IDs: 66 kept (30 lessons), 5 removed because they are gone or block embedding,
+  10 removed because the title does not name the lesson's technique. The videos were checked by title and channel; they were not watched.
 - A lesson shows a poster and a play button. The player (`youtube-nocookie.com`) is created only on press.
   Title, channel and an "Open on YouTube" link sit under it.
-- The 83 lessons without a verified demonstration say so, and offer a YouTube search marked as unchecked.
+- The 81 lessons without a verified demonstration say so, and offer a YouTube search marked as unchecked.
 - The stock "Watch and observe" clip is gone from lesson pages.
-- Theatre: 28 posters, no players until pressed, one active player at a time. Home shows three of them.
+- Theatre: 30 posters, no players until pressed, one active player at a time. Home shows three of them.
 
 ### 5. Library
 
