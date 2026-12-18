@@ -9,7 +9,7 @@
 
 [**כניסה לאקדמיה · Enter the academy**](https://office212.github.io/magic-acadamy/)
 
-`14 פקולטות · faculties` &nbsp; `96 שיעורים · lessons` &nbsp; `14 מעבדות · labs` &nbsp; `14 מבחנים · exams` &nbsp; `עברית + English`
+`14 פקולטות · faculties` &nbsp; `98 שיעורים · lessons` &nbsp; `14 מעבדות · labs` &nbsp; `14 מבחנים · exams` &nbsp; `עברית + English`
 
 </div>
 
