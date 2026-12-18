@@ -34,7 +34,7 @@ const S = {
   fav: ["שמור למועדפים", "Save to favourites"], unfav: ["הסר מהמועדפים", "Remove from favourites"],
   demoH: ["הדגמה מונפשת", "Animated demonstration"], diagramH: ["שרטוט", "Diagram"], prev: ["הקודם", "Previous"], next: ["הבא", "Next"], play: ["נגן", "Play"], again: ["מההתחלה", "Restart"],
   ytH: ["הדגמות וידאו", "Video demonstrations"], yt: ["חפש הדגמות ביוטיוב", "Search demonstrations on YouTube"], ytP: ["נפתח בלשונית חדשה. השווה כמה מבצעים שונים.", "Opens in a new tab. Compare several performers."],
-  ytWatch: ["צפה בהדגמה", "Watch a demonstration"], ytOpen: ["פתח ביוטיוב", "Open on YouTube"], ytNote: ["הדגמה של מבצע אחר מיוטיוב. הפרטים עשויים להיות שונים מעט מהשיעור.", "A demonstration by another performer on YouTube. Details may differ slightly from the lesson."], ytMethod: ["הדגמת וידאו", "Video demonstration"], ytAlt: ["סרטון", "Video"], keyH: ["הסוד במשפט אחד", "The secret in one sentence"], showAll: ["הצג את כל הצעדים", "Show all steps"], guided: ["צעד אחר צעד", "One step at a time"], nextStep: ["הצעד הבא", "Next step"], prevStep: ["הקודם", "Back"], stepW: ["צעד", "Step"], ofW: ["מתוך", "of"],
+  ytWatch: ["צפה בהדגמות ביוטיוב", "Watch demonstrations on YouTube"], ytOpen: ["פתח ביוטיוב", "Open on YouTube"], ytNote: ["נפתח ביוטיוב בלשונית חדשה, עם כמה מבצעים להשוות. הפרטים עשויים להיות שונים מעט מהשיעור.", "Opens a YouTube search in a new tab, with several performers to compare. Details may differ slightly from the lesson."], ytMethod: ["הדגמת וידאו", "Video demonstration"], demoLiveH: ["הדגמה מונפשת", "Animated walkthrough"], ytAlt: ["סרטון", "Video"], keyH: ["הסוד במשפט אחד", "The secret in one sentence"], showAll: ["הצג את כל הצעדים", "Show all steps"], guided: ["צעד אחר צעד", "One step at a time"], nextStep: ["הצעד הבא", "Next step"], prevStep: ["הקודם", "Back"], stepW: ["צעד", "Step"], ofW: ["מתוך", "of"],
   tryLab: ["נסה במעבדה", "Try it in the lab"], watchH: ["צפה והתבונן", "Watch and observe"],
   exam: ["מבחן הפקולטה", "Faculty exam"], examP: ["חמש שאלות. ציון עובר: 4 מתוך 5.", "Five questions. Pass mark: 4 out of 5."], takeExam: ["גש למבחן", "Take the exam"], submit: ["הגש", "Submit"],
   passed: ["עברת", "Passed"], failed: ["עוד לא. חזור על השיעורים ונסה שוב.", "Not yet. Review the lessons and try again."], score: ["ציון", "Score"], retry: ["נסה שוב", "Try again"],
@@ -142,18 +142,16 @@ P.f = id => { const f = facById(id); if (!f) return P.home(); const ls = inFac(i
 P.l = id => { const l = byId(id); if (!l) return P.home(); const f = facById(l.fac), ls = inFac(l.fac), i = ls.indexOf(l), secret = l.kind === "s";
   const all = MA.lessons, gi = all.indexOf(l), pv = all[gi - 1], nx = all[gi + 1];
   const clip = MA.videos.find(v => v.fac === l.fac) || MA.videos[0];
-  const vq = l.yt || (l.t[1] + " magic tutorial"), ids = MA.vid && MA.vid[l.id];
+  const vq = l.yt || (l.t[1] + " magic tutorial");
   const ytUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(vq)}`;
-  const vid = ids ? `<h2>${t("ytMethod")}</h2><div class="ytbox" data-ids="${ids.join(",")}" data-i="0"><button class="ytface" style="background-image:url(https://i.ytimg.com/vi/${ids[0]}/hqdefault.jpg)" aria-label="${t("ytWatch")}"><span class="ytgo">▶</span></button></div>
-    ${ids.length > 1 ? `<div class="yttabs">${ids.map((x, i) => `<button data-yti="${i}" aria-pressed="${i === 0}">${t("ytAlt")} ${i + 1}</button>`).join("")}</div>` : ""}<p class="cap">${t("ytNote")} · <a target="_blank" rel="noopener" href="${ytUrl}">${t("ytOpen")}</a></p>`
-    : `<p class="mt"><a class="btn sm ghost" target="_blank" rel="noopener" href="${ytUrl}">▶ ${t("yt")}</a></p>`;
+  const vid = `<h2>${t("ytMethod")}</h2><a class="ytbox" href="${ytUrl}" target="_blank" rel="noopener"><span class="ytface"><span class="ytgo">▶</span><span>${t("ytWatch")}</span><small>${t("ytNote")}</small></span></a>`;
   const key = MA.keys && MA.keys[l.id] ? `<div class="keycard"><small>${t("keyH")}</small><p>${esc(tx(MA.keys[l.id]))}</p></div>` : "";
   const guided = st.guided !== false;
-  const body = `${key}${ids ? vid : ""}${l.demo ? `<h2>${t("demoH")}</h2><div class="demo" data-demo="${l.demo}"></div>` : ""}
+  const body = `${key}${vid}${l.idemo ? `<h2>${t("demoLiveH")}</h2><div class="idemo" data-idemo="${l.idemo}"></div>` : ""}${l.demo ? `<h2>${t("demoH")}</h2><div class="demo" data-demo="${l.demo}"></div>` : ""}
     ${l.diagram ? `<h2>${t("diagramH")}</h2><div class="diagram" data-diagram="${l.diagram}"></div>` : ""}
     <h2>${secret ? t("method") : t("ideas")}</h2><div class="stepper ${guided ? "guided" : ""}" data-n="${l.steps.length}" data-i="0"><div class="stbar"><span class="stcount">${t("stepW")} <b>1</b> ${t("ofW")} ${l.steps.length}</span><span class="stdots">${l.steps.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</span><button class="stmode" data-act="stmode">${guided ? t("showAll") : t("guided")}</button></div>
     <ol class="steps">${l.steps.map((s, i) => `<li data-n="${i + 1}" class="${i ? "" : "cur"}">${esc(tx(s))}</li>`).join("")}</ol>
-    <div class="stnav"><button class="btn sm ghost" data-act="stprev" disabled>${t("prevStep")}</button><button class="btn sm" data-act="stnext">${t("nextStep")}</button></div></div>${ids ? "" : vid}
+    <div class="stnav"><button class="btn sm ghost" data-act="stprev" disabled>${t("prevStep")}</button><button class="btn sm" data-act="stnext">${t("nextStep")}</button></div></div>
     ${l.why ? `<h2>${t("why")}</h2><div class="note deep">${esc(tx(l.why))}</div>` : ""}
     ${l.script ? `<h2>${t("script")}</h2><blockquote class="script">${esc(tx(l.script))}</blockquote>` : ""}
     ${l.outs ? `<h2>${t("outs")}</h2><div class="note">${esc(tx(l.outs))}</div>` : ""}
@@ -252,6 +250,7 @@ function render() {
   chrome(route);
   const app = $("#app"); app.innerHTML = (P[route] || P.home)(arg);
   $$("[data-demo]", app).forEach(el => MA.demo(el, el.dataset.demo));
+  $$("[data-idemo]", app).forEach(el => MA.idemo && MA.idemo(el, el.dataset.idemo));
   $$("[data-diagram]", app).forEach(el => MA.diagram(el, el.dataset.diagram));
   $$("[data-lab]", app).forEach(el => MA.runLab(el, el.dataset.lab));
   stopTimer(true); window.scrollTo(0, 0); touchDay(); MA.fx && MA.fx.scan();
@@ -299,10 +298,6 @@ function lightbox(i) { const p = MA.posters[i], d = document.createElement("div"
 
 /* ── Events ── */
 document.addEventListener("click", e => {
-  const yf = e.target.closest(".ytface, [data-yti]"); if (yf) { const tabs = yf.closest(".yttabs"), box = tabs ? tabs.previousElementSibling : yf.closest(".ytbox"), ids = box.dataset.ids.split(",");
-    const i = yf.dataset.yti !== undefined ? +yf.dataset.yti : +box.dataset.i; box.dataset.i = i;
-    if (tabs) [...tabs.children].forEach((b, k) => b.setAttribute("aria-pressed", k === i));
-    box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${ids[i]}?autoplay=1&rel=0&playsinline=1" title="${esc(t("ytMethod"))}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`; return; }
   const sb = e.target.closest("[data-act^=st]"); if (sb) { const sp = sb.closest(".stepper"), n = +sp.dataset.n; let i = +sp.dataset.i;
     if (sb.dataset.act === "stmode") { const g = sp.classList.toggle("guided"); st.guided = g; save(); sb.textContent = g ? t("showAll") : t("guided"); }
     else { i = Math.max(0, Math.min(n - 1, i + (sb.dataset.act === "stnext" ? 1 : -1))); sp.dataset.i = i; }
