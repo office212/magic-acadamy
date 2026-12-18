@@ -1,0 +1,120 @@
+/* Magic Academy — depth layer: 3D stage, card physics, curtains, extruded type. */
+
+/* ── The 3D stage: faculty cards orbiting the arch ── */
+.scene{position:relative;height:560px;perspective:1250px;perspective-origin:50% 40%;touch-action:pan-y;cursor:grab;user-select:none;--R:300px;--cw:122px}
+.scene:active{cursor:grabbing}
+.world{position:absolute;inset:0;transform-style:preserve-3d;transform:translateZ(calc(var(--R) * -1)) rotateX(-10deg)}
+.scene .arch{position:absolute;left:50%;top:50%;width:250px;height:350px;max-height:none;aspect-ratio:auto;margin:-190px 0 0 -125px}
+.scene .arch::after{background:linear-gradient(180deg,rgba(10,36,30,.1),transparent 45%,rgba(10,36,30,.6))}
+.ring{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(var(--a,0deg))}
+.rc{position:absolute;left:50%;top:50%;width:var(--cw);height:calc(var(--cw) * 1.46);margin:calc(var(--cw) * -.6) 0 0 calc(var(--cw) * -.5);
+  transform:rotateY(calc(var(--i) * 360deg / var(--n))) translateZ(var(--R));transform-style:preserve-3d;text-decoration:none;color:var(--ink)}
+.rc .rf,.rc::before{position:absolute;inset:0;border-radius:9px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.rc .rf{background:linear-gradient(145deg,#FFF6DC,var(--paper) 45%,#D9C795);border:1px solid #6d5d3c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;padding:8px 7px;
+  box-shadow:0 0 0 1px rgba(255,255,255,.5) inset,0 14px 26px rgba(0,0,0,.45)}
+.rc::before{content:"";transform:rotateY(180deg);background:repeating-linear-gradient(45deg,#8E1F10 0 6px,#C13420 6px 12px);box-shadow:inset 0 0 0 5px var(--paper),inset 0 0 0 6px #6d5d3c}
+.rc b{font-family:var(--display);font-size:calc(var(--cw) * .36);line-height:1;color:var(--verm)}
+.rc em{font-family:var(--display);font-style:normal;font-weight:900;font-size:calc(var(--cw) * .118);line-height:1.12}
+.rc i{font-style:normal;font-size:calc(var(--cw) * .09);font-weight:600;color:#6A5B3D}
+.rc:hover .rf,.rc:focus-visible .rf{background:linear-gradient(145deg,#fff,#FFF1C9);box-shadow:0 0 0 3px var(--brass-lit),0 18px 34px rgba(0,0,0,.55)}
+.scene .tag{position:absolute;inset-inline:0;bottom:0;text-align:center;font-size:.86rem;font-weight:600;color:var(--mute)}
+.scene::after{content:"";position:absolute;left:12%;right:12%;bottom:34px;height:46px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);filter:blur(6px);pointer-events:none}
+@media(max-width:860px){.scene{order:-1;height:330px;--R:176px;--cw:90px;perspective:900px;margin-top:8px}.scene .arch{width:150px;height:212px;margin:-118px 0 0 -75px;max-width:none}.bill-type h1{font-size:clamp(3rem,15vw,4.6rem)}}
+.playbill{grid-template-columns:.95fr 1.05fr}
+@media(max-width:860px){.playbill{grid-template-columns:1fr}}
+
+/* Spotlight beams over the hero */
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-70px 0 0;pointer-events:none;background:
+  linear-gradient(103deg,transparent 30%,rgba(230,199,122,.11) 41%,transparent 52%),
+  linear-gradient(77deg,transparent 48%,rgba(230,199,122,.09) 59%,transparent 70%)}
+
+/* ── Extruded poster type ── */
+.bill-type h1{text-shadow:1px 1px 0 #B62F19,2px 2px 0 #AC2B16,3px 3px 0 #A22713,4px 4px 0 #972210,5px 5px 0 #8B1D0D,6px 6px 0 #7F190B,7px 7px 0 #731508,12px 16px 26px rgba(0,0,0,.6)}
+.bill-type h1 .l2{text-shadow:1px 1px 0 #6a4f14,2px 2px 0 #5a430f,5px 7px 12px rgba(0,0,0,.5)}
+.sec-h h2,.lesson-h h1{text-shadow:1px 1px 0 #8B1D0D,2px 2px 0 #7F190B,3px 3px 0 #731508,7px 9px 16px rgba(0,0,0,.55)}
+
+/* ── Cards with thickness, tilt and glare ── */
+.pcard{transform-style:preserve-3d;background-image:linear-gradient(150deg,rgba(255,255,255,.55),transparent 38%,rgba(120,90,30,.16));
+  box-shadow:0 1px 0 #D6C594,0 2px 0 #CBBA88,0 3px 0 #BFAE7D,0 4px 0 #B3A272,0 5px 0 #A79667,0 6px 0 #9B8A5C,0 20px 34px rgba(0,0,0,.5)}
+.pcard::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,30%),rgba(255,255,255,.55),transparent 46%)}
+html.fx .pcard,html.fx .tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(var(--tz,0px));transition:transform .2s ease-out,box-shadow .2s}
+html.fx .pcard:hover,html.fx .pcard.lift{--tz:22px;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(var(--tz));
+  box-shadow:0 1px 0 #D6C594,0 2px 0 #CBBA88,0 3px 0 #BFAE7D,0 4px 0 #B3A272,0 5px 0 #A79667,0 6px 0 #9B8A5C,0 36px 50px rgba(0,0,0,.55)}
+.pcard:hover::after,.pcard.lift::after{opacity:1}
+.pcard h3{transform:translateZ(24px)}
+.pcard .idx,.pcard .tick{transform:translateZ(34px)}
+.pcard.fac{overflow:visible}
+.pcard.fac .ph{border-radius:var(--card-r) var(--card-r) 0 0;overflow:hidden;transform:translateZ(1px)}
+.pcard.fac .ph b{transform:translateZ(40px);box-shadow:0 3px 0 #8f6f2a,0 8px 12px rgba(0,0,0,.4)}
+.pcard.fac .ph{overflow:visible}
+.pcard.fac .ph img{border-radius:var(--card-r) var(--card-r) 0 0}
+
+/* Scroll reveal: cards dealt onto the table */
+html.fx [data-rv]{opacity:0;transform:perspective(900px) rotateX(22deg) translateY(44px) scale(.94);transition:opacity .55s,transform .75s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0ms)}
+html.fx [data-rv].in{opacity:1;transform:none}
+html.fx .pcard[data-rv].in{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(var(--tz,0px));transition:transform .2s ease-out,box-shadow .2s,opacity .55s}
+html.fx #app.turn{animation:turn .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes turn{from{opacity:0;transform:perspective(1500px) rotateY(-9deg) translateX(-30px);transform-origin:0 30%}}
+
+/* ── Paper sheets, buttons, year coins ── */
+.paper{box-shadow:0 1px 0 #D6C594,0 2px 0 #CBBA88,0 3px 0 #BFAE7D,0 4px 0 #B3A272,0 5px 0 #A79667,0 26px 44px rgba(0,0,0,.5)}
+.btn{background-image:linear-gradient(180deg,rgba(255,255,255,.26),transparent 46%,rgba(0,0,0,.2))}
+.btn.ghost{background-image:none}
+h3.year{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,3vw,1.7rem);margin:38px 0 18px;color:var(--brass-lit)}
+h3.year:first-of-type{margin-top:8px}
+h3.year span{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:var(--ink);font-size:1.5rem;
+  background:radial-gradient(circle at 35% 30%,#FFE9A8,#C9A04A 60%,#8f6f2a);box-shadow:0 3px 0 #7d6023,0 5px 0 #5f4819,0 12px 16px rgba(0,0,0,.5),inset 0 0 0 3px rgba(255,255,255,.25)}
+.note.deep{border-color:var(--baize-lit);background:rgba(17,58,48,.12)}
+blockquote.script{margin:10px 0;padding:16px 20px;border-inline-start:5px solid var(--brass);background:#FFF9E8;font-family:var(--display);font-size:1.16rem;line-height:1.55;font-weight:500;max-width:40em;
+  box-shadow:0 2px 0 #cbb98b,0 10px 18px rgba(60,40,10,.18)}
+ol.steps li::before{box-shadow:0 3px 0 #000,0 7px 10px rgba(0,0,0,.35);background:radial-gradient(circle at 35% 30%,#4a3c28,var(--ink) 65%)}
+
+/* ── Stage curtain that actually opens ── */
+.curtain{overflow:hidden;background:#12090a;padding:0;min-height:260px;display:grid;place-items:center;perspective:900px;box-shadow:inset 0 0 60px #000}
+.curtain::before{content:"";position:absolute;inset:0 0 auto;height:26px;z-index:3;background:repeating-linear-gradient(90deg,#7A190C 0 18px,#B02A17 18px 30px);border-bottom:5px solid var(--brass);box-shadow:0 6px 12px rgba(0,0,0,.5)}
+.curtain .cl,.curtain .cr{position:absolute;top:0;bottom:0;width:51%;z-index:1;transition:transform .9s cubic-bezier(.65,0,.25,1);
+  background:repeating-linear-gradient(90deg,#6E160A 0 10px,#A32614 10px 24px,#C0321D 24px 30px,#8E1F10 30px 44px);box-shadow:inset 0 -30px 40px rgba(0,0,0,.45)}
+.curtain .cl{left:0;transform-origin:0 0}.curtain .cr{right:0;transform-origin:100% 0}
+.curtain.opening .cl{transform:translateX(-94%) rotateY(28deg) scaleX(.5)}
+.curtain.opening .cr{transform:translateX(94%) rotateY(-28deg) scaleX(.5)}
+.curtain .cin{position:relative;z-index:2;padding:46px 22px 30px;transition:opacity .35s}
+.curtain.opening .cin{opacity:0}
+
+/* ── Hall of fame: cards that turn over ── */
+.hall article.flip{padding:0;background:none;border:0;height:310px;perspective:1100px;cursor:pointer}
+.flip .fin{position:relative;height:100%;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.3,.85,.3,1)}
+.flip.on .fin{transform:rotateY(180deg)}
+[dir=rtl] .flip.on .fin{transform:rotateY(-180deg)}
+.flip .ff,.flip .fb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:2px solid var(--ink);border-radius:12px;padding:20px;overflow:auto;
+  box-shadow:0 2px 0 #CBBA88,0 4px 0 #B3A272,0 6px 0 #9B8A5C,0 22px 34px rgba(0,0,0,.5)}
+.flip .ff{background:linear-gradient(150deg,#FFF6DC,var(--paper) 50%,#D9C795);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px}
+.flip .ff .mono{float:none;margin:0 0 10px;width:92px;height:92px;font-size:2.5rem;border:3px solid var(--brass);box-shadow:0 4px 0 #062019,0 10px 16px rgba(0,0,0,.4)}
+.flip .ff small{margin-top:10px;font-weight:600;color:#6A5B3D;font-size:.8rem}
+.flip .fb{transform:rotateY(180deg);background:radial-gradient(circle at 30% 0,#1F6350,#0E3229);color:var(--paper);border-color:var(--brass)}
+.flip .fb h3{color:var(--brass-lit);font-size:1.25rem;margin-bottom:8px}
+.flip .fb p{font-size:.93rem;line-height:1.55}
+
+/* ── Table in perspective for the card demonstrations ── */
+.demo .felt{transform:perspective(760px) rotateX(20deg);transform-origin:50% 100%;height:250px;margin-top:-18px}
+.demo{box-shadow:0 3px 0 #000,0 22px 36px rgba(0,0,0,.45);background:radial-gradient(ellipse at 50% 20%,#27775F,#0E3229 70%)}
+
+/* ── Museum frames, id card, stats ── */
+.museum figure,.strip figure{box-shadow:0 1px 0 #D6C594,0 2px 0 #CBBA88,0 3px 0 #B3A272,0 4px 0 #9B8A5C,0 20px 30px rgba(0,0,0,.5);background-image:linear-gradient(150deg,rgba(255,255,255,.5),transparent 40%)}
+.idcard{background-image:linear-gradient(140deg,rgba(255,255,255,.6),transparent 40%,rgba(120,90,30,.2));box-shadow:0 2px 0 #CBBA88,0 4px 0 #B3A272,0 6px 0 #9B8A5C,0 8px 0 #7d6f48,0 26px 40px rgba(0,0,0,.5)}
+.idcard .av{box-shadow:0 4px 0 #062019,0 10px 16px rgba(0,0,0,.4);background:radial-gradient(circle at 35% 30%,#2A7A63,var(--baize) 60%,#082019)}
+.stats div,.box,.list .it{box-shadow:0 2px 0 rgba(0,0,0,.5),0 14px 24px rgba(0,0,0,.3);background-image:linear-gradient(160deg,rgba(255,255,255,.06),transparent 40%)}
+.badge.got b{text-shadow:0 2px 0 #5f4819,0 6px 10px rgba(0,0,0,.5);color:var(--brass-lit)}
+.lab{box-shadow:0 2px 0 #CBBA88,0 4px 0 #B3A272,0 6px 0 #9B8A5C,0 26px 40px rgba(0,0,0,.5)}
+.mini{box-shadow:0 2px 0 #b8a676,0 3px 5px rgba(0,0,0,.25)}
+.tl article::before{box-shadow:0 3px 0 #7F190B,0 6px 10px rgba(0,0,0,.5)}
+
+/* ── Velvet drapes at the edges of wide screens, and gold dust ── */
+#dust{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+@media(min-width:1380px){
+  html::before,html::after{content:"";position:fixed;top:0;bottom:0;width:74px;z-index:30;pointer-events:none;
+    background:repeating-linear-gradient(90deg,#5E1208 0 9px,#9A2312 9px 22px,#B92F1B 22px 28px,#7A190C 28px 40px);box-shadow:inset 0 -80px 80px rgba(0,0,0,.55),0 0 40px rgba(0,0,0,.6)}
+  html::before{left:0;border-right:3px solid var(--brass)}html::after{right:0;border-left:3px solid var(--brass)}
+}
+@media(prefers-reduced-motion:reduce){.curtain .cl,.curtain .cr,.flip .fin{transition:none}}

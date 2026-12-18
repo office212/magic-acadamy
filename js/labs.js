@@ -115,5 +115,62 @@ R.lstack = el => { const cyc = ["♣", "♥", "♠", "♦"]; let run = 0, best =
     el.querySelectorAll("[data-ok]").forEach(b => b.onclick = () => { if (b.dataset.ok === "1") { run++; best = Math.max(best, run); if (run === 5) MA.labTried("lstack"); draw("✓"); } else { run = 0; draw(`${L("התשובה הייתה", "The answer was")} <b dir="ltr">${ans.v}${ans.s}</b>.`); } }); };
   draw(); };
 
+/* ── Advanced labs ── */
+MA.labs.push(
+  { id: "lsq", ic: "▦", lesson: "h4", t: ["ריבוע קסם מיידי", "Instant magic square"], d: ["בחר מספר וקבל ריבוע שכל שורה, עמודה ואלכסון שלו מסתכמים בו. אחר כך תרגל בעצמך.", "Pick a number and get a square whose every row, column and diagonal totals it. Then drill it yourself."] },
+  { id: "lday", ic: "ז׳", lesson: "h5", t: ["מאמן התאריכים", "The date trainer"], d: ["באיזה יום בשבוע חל התאריך? עם פירוק החישוב אחרי כל תשובה.", "Which weekday was this date? With the calculation broken down after each answer."] },
+  { id: "lcube", ic: "∛", lesson: "h6", t: ["שורש שלישי בהרף עין", "Lightning cube roots"], d: ["מספר בן שש ספרות על המסך. מצא את השורש לפני השעון.", "A six-digit number on screen. Find the root before the clock."] },
+  { id: "lmatrix", ic: "⊞", lesson: "g7", t: ["מטריצת הכפייה", "The forcing matrix"], d: ["הקף ארבעה מספרים כרצונך. הסכום נקבע מראש.", "Circle four numbers as you please. The total was fixed in advance."] }
+);
+const sqOf = N => [[N - 20, 1, 12, 7], [11, 8, N - 21, 2], [5, 10, 3, N - 18], [4, N - 19, 6, 9]];
+const sqCss = `display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:320px;margin:14px 0;direction:ltr`;
+R.lsq = el => { let N = 67, hl = "", quiz = false;
+  const GROUPS = { r: [[0, 0], [0, 1], [0, 2], [0, 3]], c: [[0, 1], [1, 1], [2, 1], [3, 1]], d: [[0, 0], [1, 1], [2, 2], [3, 3]], k: [[0, 0], [0, 3], [3, 0], [3, 3]], m: [[1, 1], [1, 2], [2, 1], [2, 2]] };
+  const draw = () => { const g = sqOf(N), on = (r, c) => (GROUPS[hl] || []).some(p => p[0] === r && p[1] === c), v = (r, c) => g[r][c] > 12;
+    el.innerHTML = `<h2>${L("ריבוע קסם ל-", "Magic square for ")}${N}</h2><div class="row"><label>${L("מספר (34 עד 100):", "Number (34 to 100):")} <input type="number" min="34" max="100" value="${N}"></label><button class="btn" data-go>${L("בנה", "Build")}</button><button class="btn brass" data-q>${quiz ? L("הצג פתרון", "Show solution") : L("בחן אותי", "Test me")}</button></div>
+    <div style="${sqCss}">${g.map((row, r) => row.map((x, c) => `<span class="mini ${on(r, c) ? "on" : ""}" style="height:58px;font-size:1.35rem;${v(r, c) ? "background:#F4C7BD" : ""}">${quiz && v(r, c) ? "?" : x}</span>`).join("")).join("")}</div>
+    <div class="row">${[["r", L("שורה", "Row")], ["c", L("עמודה", "Column")], ["d", L("אלכסון", "Diagonal")], ["k", L("פינות", "Corners")], ["m", L("מרכז", "Centre")]].map(b => `<button class="btn sm ghost" data-h="${b[0]}">${b[1]}</button>`).join("")}</div>
+    <p>${hl ? `${L("הסכום של המשבצות המסומנות:", "The marked cells total:")} <b>${GROUPS[hl].reduce((a, p) => a + g[p[0]][p[1]], 0)}</b>` : L("המשבצות האדמדמות הן הארבע שתלויות במספר: N-20, N-21, N-18, N-19. כל השאר קבועות.", "The tinted cells are the four that depend on the number: N-20, N-21, N-18, N-19. All the rest are fixed.")}</p>`;
+    el.querySelector("[data-go]").onclick = () => { const x = +el.querySelector("input").value; if (x >= 34 && x <= 100) { N = x; hl = ""; MA.labTried("lsq"); } draw(); };
+    el.querySelector("[data-q]").onclick = () => { quiz = !quiz; if (quiz) { N = 34 + Math.floor(Math.random() * 67); hl = ""; } draw(); };
+    el.querySelectorAll("[data-h]").forEach(b => b.onclick = () => { hl = b.dataset.h; draw(); }); };
+  draw(); };
+
+const MC = [0, 3, 3, 6, 1, 4, 6, 2, 5, 0, 3, 5];
+const DAYS = [["ראשון", "Sunday"], ["שני", "Monday"], ["שלישי", "Tuesday"], ["רביעי", "Wednesday"], ["חמישי", "Thursday"], ["שישי", "Friday"], ["שבת", "Saturday"]];
+const MONTHS = [["ינואר", "January"], ["פברואר", "February"], ["מרץ", "March"], ["אפריל", "April"], ["מאי", "May"], ["יוני", "June"], ["יולי", "July"], ["אוגוסט", "August"], ["ספטמבר", "September"], ["אוקטובר", "October"], ["נובמבר", "November"], ["דצמבר", "December"]];
+R.lday = el => { let run = 0, best = 0;
+  const draw = msg => { const y = 1930 + Math.floor(Math.random() * 100), m = Math.floor(Math.random() * 12), d = 1 + Math.floor(Math.random() * 28), ans = new Date(y, m, d).getDay();
+    const yy = y % 100, yc = (yy + Math.floor(yy / 4)) % 7, cc = y >= 2000 ? 6 : 0, leap = (y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0)) && m < 2;
+    const work = `${d} + ${MC[m]} + ${yc} + ${cc}${leap ? " − 1" : ""} = ${d + MC[m] + yc + cc - (leap ? 1 : 0)} → ${(d + MC[m] + yc + cc - (leap ? 1 : 0)) % 7}`;
+    el.innerHTML = `<h2>${L("באיזה יום בשבוע?", "Which day of the week?")}</h2><div class="big-reveal">${d} ${tx(MONTHS[m])} ${y}</div>
+    <div class="row">${DAYS.map((x, i) => `<button class="btn brass sm" data-d="${i}">${tx(x)}</button>`).join("")}</div>
+    <div>${msg || ""}</div><p>${L("רצף:", "Streak:")} <b>${run}</b> · ${L("שיא:", "Best:")} <b>${best}</b></p>
+    <p class="mute" style="font-size:.9rem">${L("יום + קוד חודש + קוד שנה + קוד מאה, שארית בחלוקה לשבע. 0 הוא ראשון.", "Day + month code + year code + century code, remainder by seven. 0 is Sunday.")}</p>`;
+    el.querySelectorAll("[data-d]").forEach(b => b.onclick = () => { const ok = +b.dataset.d === ans; run = ok ? run + 1 : 0; best = Math.max(best, run); if (run === 3) MA.labTried("lday");
+      draw(`<div class="note ${ok ? "good" : ""}">${ok ? "✓" : L("לא.", "No.")} ${d} ${tx(MONTHS[m])} ${y}: <b>${L("יום ", "")}${tx(DAYS[ans])}</b>. <span dir="ltr">${work}</span></div>`); }); };
+  draw(); };
+
+R.lcube = el => { let run = 0, best = 0;
+  const draw = msg => { const n = 11 + Math.floor(Math.random() * 89), cube = n ** 3, t0 = Date.now();
+    el.innerHTML = `<h2>${L("מה השורש השלישי?", "What is the cube root?")}</h2><div class="big-reveal" dir="ltr">${cube.toLocaleString("en-US")}</div>
+    <form class="row"><input type="number" min="10" max="99" aria-label="root" autofocus><button class="btn">${L("בדוק", "Check")}</button></form><div>${msg || ""}</div>
+    <p>${L("רצף:", "Streak:")} <b>${run}</b> · ${L("שיא:", "Best:")} <b>${best}</b></p><p class="mute" style="font-size:.9rem">${L("אחדות: לפי הספרה האחרונה (2↔8, 3↔7). עשרות: החזקה הגדולה ביותר שאינה עולה על האלפים, מתוך 1, 8, 27, 64, 125, 216, 343, 512, 729.", "Units: from the last digit (2↔8, 3↔7). Tens: the largest cube not above the thousands, from 1, 8, 27, 64, 125, 216, 343, 512, 729.")}</p>`;
+    el.querySelector("form").onsubmit = e => { e.preventDefault(); e.stopPropagation(); const ok = +el.querySelector("input").value === n, s = ((Date.now() - t0) / 1000).toFixed(1); run = ok ? run + 1 : 0; best = Math.max(best, run); if (run === 3) MA.labTried("lcube");
+      draw(`<div class="note ${ok ? "good" : ""}">${ok ? `✓ ${s}s` : `${L("התשובה:", "The answer:")} <b>${n}</b>`}</div>`); }; };
+  draw(); };
+
+R.lmatrix = el => { let T = 38, rows, cols, pick, dead;
+  const build = () => { const parts = []; let left = T; for (let i = 0; i < 7; i++) { const mx = Math.max(1, Math.floor(left / (8 - i) * 1.6)), v = 1 + Math.floor(Math.random() * Math.min(mx, left - (7 - i))); parts.push(v); left -= v; } parts.push(left); const s = shuffle(parts); rows = s.slice(0, 4); cols = s.slice(4); pick = []; dead = new Set(); };
+  const draw = () => { const sum = pick.reduce((a, p) => a + rows[p[0]] + cols[p[1]], 0);
+    el.innerHTML = `<h2>${L("הקף ארבעה מספרים", "Circle four numbers")}</h2><div class="row"><label>${L("סכום הכפייה (20 עד 99):", "Force total (20 to 99):")} <input type="number" min="20" max="99" value="${T}"></label><button class="btn" data-go>${L("טבלה חדשה", "New grid")}</button></div>
+    <p>${L("לחץ על מספר כלשהו. השורה והעמודה שלו יימחקו. חזור עד שיש ארבעה.", "Press any number. Its row and column are crossed out. Repeat until there are four.")}</p>
+    <div style="${sqCss}">${rows.map((r, i) => cols.map((c, j) => { const pk = pick.some(p => p[0] === i && p[1] === j), dd = !pk && (dead.has("r" + i) || dead.has("c" + j));
+      return `<button class="mini ${pk ? "on" : ""}" data-c="${i},${j}" ${dd || pk ? "disabled" : ""} style="height:58px;font-size:1.3rem;${dd ? "opacity:.28;text-decoration:line-through" : ""}">${r + c}</button>`; }).join("")).join("")}</div>
+    ${pick.length === 4 ? `<div class="big-reveal">${sum}</div><p>${L("תמיד. כל משבצת היא סכום של מספר שורה ומספר עמודה נסתרים, ובחירה של אחד מכל שורה ועמודה אוספת את כל השמונה:", "Always. Each cell is the sum of a hidden row number and column number, and picking one per row and column gathers all eight:")}</p><p dir="ltr" style="text-align:center;font-weight:700">${[...rows, ...cols].join(" + ")} = ${T}</p>` : `<p>${L("נבחרו:", "Chosen:")} ${pick.length}/4</p>`}`;
+    el.querySelector("[data-go]").onclick = () => { const x = +el.querySelector("input").value; if (x >= 20 && x <= 99) T = x; build(); draw(); };
+    el.querySelectorAll("[data-c]").forEach(b => b.onclick = () => { const [i, j] = b.dataset.c.split(",").map(Number); pick.push([i, j]); dead.add("r" + i); dead.add("c" + j); if (pick.length === 4) MA.labTried("lmatrix"); draw(); }); };
+  build(); draw(); };
+
 MA.runLab = (el, id) => { timers.forEach(x => { clearTimeout(x); clearInterval(x); }); timers = []; (R[id] || (() => {}))(el); };
 })();

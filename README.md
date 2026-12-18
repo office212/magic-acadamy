@@ -4,12 +4,12 @@
 
 # האקדמיה לקוסמים · The Magic Academy
 
-**תשע פקולטות. סוד אחד בכל שיעור.**<br>
-**Nine faculties. One secret per lesson.**
+**מהסוד הראשון עד הבמה.**<br>
+**From the first secret to the stage.**
 
 [**כניסה לאקדמיה · Enter the academy**](https://office212.github.io/magic-acadamy/)
 
-`55 שיעורים · lessons` &nbsp; `10 מעבדות · labs` &nbsp; `9 מבחנים · exams` &nbsp; `עברית + English`
+`14 פקולטות · faculties` &nbsp; `96 שיעורים · lessons` &nbsp; `14 מעבדות · labs` &nbsp; `14 מבחנים · exams` &nbsp; `עברית + English`
 
 </div>
 
@@ -19,7 +19,7 @@
 
 ## מה יש באתר
 
-אקדמיה מקוונת ללימוד קסמים, בנויה כמו מוסד לימודים אמיתי: פקולטות, שיעורים, מבחנים, תעודות ופורטל סטודנט. כל האתר זמין בעברית מלאה (RTL) ובאנגלית מלאה, ומחליפים שפה בלחיצה אחת.
+תואר של שלוש שנים בקסם ובמנטליזם, בנוי כמו מוסד לימודים אמיתי: פקולטות, שיעורים, מבחנים, תעודות, פורטל סטודנט, ותוכנית של 36 שבועות שמסתיימת במופע שלם. כל האתר זמין בעברית מלאה (RTL) ובאנגלית מלאה, ומחליפים שפה בלחיצה אחת.
 
 ### הפקולטות
 
@@ -34,10 +34,16 @@
 | ♣ | אשליות במה | רוח הרפאים של פפר, אמנות שחורה, הספינקס, ריחוף, ניסור, הימלטות |
 | ♥ | אמנות ההופעה | דמות, טקסט, ניהול קהל, תקלות, פחד במה, מופע של עשר דקות |
 | ◐ | מדע האשליה | עיוורון קשב, עיוורון שינוי, הכדור הנעלם, עיוורון בחירה, זיכרון |
+| ♤ | קלפים: רמה מקצועית | הכפייה הקלאסית, הסתרה בכף היד וקלף לכיס, הפאס, הפיק, קרימפ, שינוי הצבע של ארדנייז, טריומף, עשה כמוני, הפתיחה של שיקגו, מחוץ לעולם הזה, החפיסה הבלתי נראית |
+| ◆ | קלוז-אפ: רמה מקצועית | האן פינג צ'יין, שלושה מטבעות עוברים, ספלבאונד, צ'ינק-א-צ'ינק, אגודל הקסמים, מפית קרועה ומשוחזרת |
+| ✺ | מנטליזם מקצועי | קריעת המרכז, החלפת פתק ומופע שאלות ותשובות, כותב הציפורן, טרום-מופע ומציאות כפולה, מבחן הספר של הוי, מוצאים מרובים, PATEO ומטריצת כפייה, שכפול ציור, קריאת שרירים, כיסוי עיניים, כיפוף מתכת, החפיסה המושלכת |
+| ❂ | זיכרון ופלאי מוח | ארמון הזיכרון, שיטת המייג'ור, חפיסה בעל פה, ריבוע קסם מיידי, יום בשבוע לכל תאריך, שורש שלישי |
+| ♚ | הדרך לבמה | תוכנית של 36 שבועות, מופע קלוז-אפ שלם, מופע מנטליזם שלם, עבודת שולחנות, המעבר להופעה בתשלום, טכניקת במה |
 
 ### בכל שיעור
 
 - האפקט, מה צריך, והשיטה צעד אחר צעד
+- בשיעורים המתקדמים: למה זה מטעה, טקסט לדוגמה, ומה עושים אם משהו משתבש
 - "מסך השבועה": הסוד נחשף רק אחרי התחייבות לשמור עליו
 - טיפים של מקצוענים, טעויות נפוצות ותרגיל מעשי
 - הדגמות מונפשות של מהלכי קלפים ושרטוטים של אשליות במה
@@ -49,7 +55,8 @@
 - **מבחן פקולטה** בסוף כל ענף, **גיליון ציונים** ו**דיפלומה להורדה** עם השם שלך
 - **יומן תרגול** עם שעון עצר
 - **מבחן קבלה** שממליץ מאיפה להתחיל
-- **עשר מעבדות אינטראקטיביות**: האתר מנחש את הקלף שלך, מבחן קשב, עיוורון שינוי, סימולטורים של גילברת, קרוסקל ופארו, ומאמן לחפיסה מסודרת
+- **14 מעבדות אינטראקטיביות**: האתר מנחש את הקלף שלך, מבחן קשב, עיוורון שינוי, סימולטורים של גילברת, קרוסקל ופארו, מאמן לחפיסה מסודרת, ריבוע קסם, מאמן תאריכים, שורשים שלישיים ומטריצת כפייה
+- **עיצוב תלת-ממדי**: טבעת קלפי פקולטות מסתובבת שאפשר לגרור, קלפים שנוטים עם האצבע, מסך במה שנפתח, כרטיסי היכל התהילה שמתהפכים
 - **היסטוריה**: ציר זמן מפפירוס וסטקאר ועד היום, והיכל תהילה של עשרים קוסמים
 - **מוזיאון כרזות**: ליתוגרפיות מקוריות של הודיני, קלאר ות'רסטון
 - **ספרייה** של 22 ספרי יסוד, **מילון** של 40 מונחים, **תיאטרון** וידאו
@@ -68,7 +75,11 @@ An online academy for learning magic, built like a real school: faculties, lesso
 
 **University features**: student card, six ranks, points, day streak, ten badges, a faculty exam for every branch, a transcript, a downloadable diploma, a practice journal with a timer, an entrance test, site-wide search, favourites and backup export.
 
-**Ten interactive labs**: the 21 card trick performed on you, binary number cards, 1089, a psychological force, an attention test, change blindness, and simulators for the Gilbreath principle, the Kruskal count, the faro shuffle and the Si Stebbins stack.
+**Fourteen interactive labs**: the 21 card trick performed on you, binary number cards, 1089, a psychological force, an attention test, change blindness, simulators for the Gilbreath principle, the Kruskal count, the faro shuffle and the Si Stebbins stack, plus trainers for the instant magic square, the weekday of any date, cube roots and the forcing matrix.
+
+**Three years of study**: year one covers foundations, cards, coins, close-up and mathematical magic. Year two adds mentalism, showmanship, the science of illusion, stage illusion and professional-level cards and close-up. Year three is professional mentalism (centre tear, billet work, nail writer, pre-show, the Hoy book test, contact mind reading), memory feats, and the road to the stage: a 36-week plan and two complete acts with running order and script.
+
+**A stage with depth**: a draggable 3D ring of faculty cards, cards that tilt under the pointer, a theatre curtain that opens on each secret, and Hall of Fame cards that turn over.
 
 ## Technology
 
@@ -86,9 +97,12 @@ css/main.css        design system: baize green, poster paper, vermilion, brass
 js/data1.js         faculties and lessons: foundations, cards, coins, mentalism
 js/data2.js         lessons: close-up, mathematics, stage, showmanship, science
 js/data3.js         exams, hall of fame, timeline, library, glossary, media
-js/labs.js          the ten interactive labs
+js/data4.js         the advanced schools: professional cards, close-up, mentalism, memory, the road to the stage
+js/labs.js          the fourteen interactive labs
 js/stage.js         animated card demonstrations and stage diagrams
 js/app.js           state, language switch, router and pages
+js/fx.js            3D faculty ring, card tilt, scroll reveal, gold dust
+css/depth.css       3D stage, curtains, extruded type, card thickness
 sw.js               offline cache
 ```
 
