@@ -376,6 +376,7 @@ L("n1", "mental", 1, 9, "t", ["מהו מנטליזם", "What mentalism is"],
 });
 L("n2", "mental", 2, 12, "s", ["בחירת הקוסם", "Equivoque: the magician's choice"],
   ["הצופה בוחר, ואתה מפרש את הבחירה כך שתוביל תמיד לחפץ שרצית.", "The spectator chooses, and you interpret the choice so it always leads to the object you wanted."], {
+  idemo: "equivoque",
   fx: ["שלושה חפצים על השולחן. כתבת ניבוי מראש. הצופה בוחר בחופשיות, והניבוי מתאים.", "Three objects on the table. You wrote a prediction beforehand. The spectator chooses freely and the prediction matches."],
   need: ["שלושה חפצים, למשל מטבע, מפתח וטבעת, וניבוי כתוב: \"יישאר המפתח\".", "Three objects, say a coin, a key and a ring, and a written prediction: \"the key will remain\"."],
   steps: [
@@ -393,6 +394,7 @@ L("n2", "mental", 2, 12, "s", ["בחירת הקוסם", "Equivoque: the magician
 });
 L("n3", "mental", 3, 13, "s", ["עקרון הצעד-אחד-קדימה", "The one-ahead principle"],
   ["אתה מנבא שלוש מחשבות, אחת אחרי השנייה. בפועל אתה תמיד כותב את התשובה לשאלה הקודמת.", "You predict three thoughts, one after another. In fact you are always writing the answer to the previous question."], {
+  idemo: "oneahead",
   fx: ["שלושה צופים חושבים על צבע, עיר ומספר. לפני כל תשובה אתה כותב ניבוי. בסוף כל שלושת הפתקים נכונים.", "Three spectators think of a colour, a city and a number. Before each answer you write a prediction. At the end all three slips are right."],
   need: ["שלושה פתקים, עט, כוס או קערה, ודרך לכפות פריט אחד, למשל קלף.", "Three slips, a pen, a cup or bowl, and a way to force one item, such as a card."],
   steps: [

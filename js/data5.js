@@ -20,6 +20,7 @@ L("q0", "mental2", 1, 10, "t", ["מפת הקורס: מנטליסט ב-16 שבו�
 });
 L("q1", "mental2", 3, 16, "s", ["לגלות שם שמישהו חושב עליו: הרוטינה המלאה", "Revealing a thought-of name: the complete routine"],
   ["האפקט המבוקש ביותר במנטליזם. הצופה חושב על אדם קרוב, ואתה אומר את שמו אות אחר אות.", "The most requested effect in mentalism. The spectator thinks of someone close, and you speak the name letter by letter."], {
+  idemo: "centertear",
   fx: ["\"חשוב על מישהו שחשוב לך, שאין לי שום דרך להכיר.\" אתה מתאר את האדם, מגלה את האות הראשונה, ואז אומר את השם המלא.", "\"Think of someone who matters to you, whom I could not possibly know.\" You describe the person, reveal the first letter, and then speak the full name."],
   need: ["פתק מרובע עם עיגול במרכז, עט, ושליטה בקריעת המרכז.", "A square slip with a circle at its centre, a pen, and command of the centre tear."],
   steps: [

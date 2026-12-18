@@ -353,6 +353,7 @@ L("e6", "close2", 2, 12, "s", ["מפית קרועה ומשוחזרת, עם הס�
 /* ───────── Professional mentalism ───────── */
 L("g1", "mental2", 3, 16, "s", ["פתקים וקריעת המרכז", "Billets and the centre tear"],
   ["הצופה כותב מחשבה על פתק, והפתק נקרע ונשרף. אתה יודע מה נכתב. הטכניקה החשובה ביותר במנטליזם קלאסי.", "The spectator writes a thought on a slip, and the slip is torn and burned. You know what was written. The most important technique in classic mentalism."], {
+  idemo: "centertear",
   fx: ["צופה כותב שם של אדם שהוא חושב עליו. הפתק מקופל, נקרע לחתיכות ונשרף במאפרה. אתה אומר את השם.", "A spectator writes the name of a person they are thinking of. The slip is folded, torn to pieces and burned in an ashtray. You speak the name."],
   need: ["פתק נייר מרובע, כשמונה על שמונה סנטימטר, עט, מאפרה ומצית. צייר מראש עיגול או קו במרכז הפתק.", "A square slip of paper, about eight by eight centimetres, a pen, an ashtray and a lighter. Draw a circle or line at the centre of the slip beforehand."],
   steps: [
@@ -417,6 +418,7 @@ L("g3", "mental2", 3, 13, "s", ["כותב הציפורן", "The nail writer"],
 });
 L("g4", "mental2", 3, 13, "s", ["טרום-מופע ומציאות כפולה", "Pre-show work and dual reality"],
   ["חלק מהמופע קורה לפני שהוא מתחיל. הקהל והמתנדב חווים שני אירועים שונים, ושניהם מופלאים.", "Part of the show happens before it starts. The audience and the volunteer experience two different events, and both are astonishing."], {
+  idemo: "dualreality",
   fx: ["אתה מצביע על אישה בקהל: \"את חושבת על מקום שמעולם לא סיפרת לי עליו.\" היא מאשרת. אתה אומר את שם המקום.", "You point to a woman in the audience: \"you are thinking of a place you never told me about.\" She confirms. You name the place."],
   need: ["גישה לקהל לפני המופע, פנקס, ודרך להשיג את המידע: קריעת מרכז, פתק מוחלף או לוח כתיבה עם העתק.", "Access to the audience before the show, a pad, and a way to obtain the information: a centre tear, a switched billet or an impression pad."],
   steps: [
