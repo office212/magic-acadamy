@@ -172,5 +172,14 @@ R.lmatrix = el => { let T = 38, rows, cols, pick, dead;
     el.querySelectorAll("[data-c]").forEach(b => b.onclick = () => { const [i, j] = b.dataset.c.split(",").map(Number); pick.push([i, j]); dead.add("r" + i); dead.add("c" + j); if (pick.length === 4) MA.labTried("lmatrix"); draw(); }); };
   build(); draw(); };
 
+MA.labs.push({ id: "lana", ic: "♈", lesson: "q2", t: ["האתר מגלה את המזל שלך", "The site divines your star sign"], d: ["חשוב על המזל שלך וענה כן או לא על כמה אותיות. זו האנגרמה המתקדמת בפעולה.", "Think of your star sign and answer yes or no to a few letters. This is the progressive anagram at work."] });
+const ANA = { en: ["I", ["A", "Leo", ["C", "Taurus", "Cancer"]], ["R", ["C", "Gemini", "Pisces"], ["A", ["C", "Virgo", "Scorpio"], ["S", ["B", "Capricorn", "Libra"], ["U", "Aries", ["G", "Aquarius", "Sagittarius"]]]]]],
+  he: ["י", ["ר", ["ה", "קשת", ["ב", "טלה", "בתולה"]], ["ב", ["ו", "סרטן", "שור"], "עקרב"]], ["א", ["ג", "דלי", ["ם", "גדי", "דגים"]], ["ם", "אריה", ["ו", "מאזניים", "תאומים"]]]] };
+R.lana = el => { const he = MA.st.lang === "he", list = he ? "טלה, שור, תאומים, סרטן, אריה, בתולה, מאזניים, עקרב, קשת, גדי, דלי, דגים" : "Aries, Taurus, Gemini, Cancer, Leo, Virgo, Libra, Scorpio, Sagittarius, Capricorn, Aquarius, Pisces"; let node, path;
+  const draw = () => { if (typeof node === "string") { MA.labTried("lana"); el.innerHTML = `<h2>${L("המזל שלך", "Your sign")}</h2><div class="big-reveal">${node}</div><p>${L("האותיות ששאלתי:", "The letters I asked:")} <b dir="ltr">${path.join(" · ")}</b>. ${L("ה\"לא\" שלך הוא שגילה לי את התשובה. על במה, אלה אינן שאלות אלא הצהרות: \"אני רואה י'\".", "Your \"no\" is what gave me the answer. On stage these are not questions but statements: \"I see an I\".")}</p><button class="btn">${L("שוב", "Again")}</button>`; el.querySelector("button").onclick = start; return; }
+    el.innerHTML = `<h2>${L("חשוב על המזל שלך", "Think of your star sign")}</h2><p class="mute">${L("לפי הכתיב הזה:", "Spelled like this:")} ${list}</p><p class="lead">${L("האם יש במילה את האות", "Does the word contain the letter")}</p><div class="big-reveal" dir="ltr">${node[0]}</div><div class="row"><button class="btn" data-a="2">${L("כן", "Yes")}</button><button class="btn brass" data-a="1">${L("לא", "No")}</button></div>`;
+    el.querySelectorAll("[data-a]").forEach(b => b.onclick = () => { path.push(node[0] + (b.dataset.a === "2" ? "✓" : "✗")); node = node[+b.dataset.a]; draw(); }); };
+  const start = () => { node = ANA[he ? "he" : "en"]; path = []; draw(); }; start(); };
+
 MA.runLab = (el, id) => { timers.forEach(x => { clearTimeout(x); clearInterval(x); }); timers = []; (R[id] || (() => {}))(el); };
 })();

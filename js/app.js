@@ -17,7 +17,7 @@ const S = {
   more: ["עוד", "More"], search: ["חיפוש", "Search"], admissions: ["מבחן קבלה", "Entrance Test"], code: ["קוד הקוסמים", "The Code"], about: ["על האקדמיה", "About"],
   over: ["נוסדה למען מי שרוצה לדעת איך", "Founded for those who want to know how"],
   h1a: ["האקדמיה", "The Magic"], h1b: ["לקוסמים", "Academy"], h1c: ["מהסוד הראשון עד הבמה.", "From the first secret to the stage."],
-  heroP: ["תואר של שלוש שנים בקסם ובמנטליזם: 14 פקולטות, 96 שיעורים, ושני מופעים שלמים בסוף. כל שיעור חושף את השיטה צעד אחר צעד, מסביר למה היא מטעה, ונותן טקסט, מוצאים ותרגיל.", "A three-year degree in magic and mentalism: 14 faculties, 96 lessons, and two complete acts at the end. Every lesson exposes the method step by step, explains why it deceives, and gives a script, outs and a drill."],
+  heroP: ["תואר של שלוש שנים בקסם ובמנטליזם: 14 פקולטות, יותר מ-110 שיעורים, וקורס מנטליזם מלא. כל שיעור פותח במשפט אחד שמגלה את הסוד, ואז מוביל אותך צעד אחר צעד עם סרטון הדגמה.", "A three-year degree in magic and mentalism: 14 faculties, over 110 lessons, and a full mentalism course. Every lesson opens with one sentence that gives the secret, then leads you step by step with a demonstration video."],
   start: ["התחל ללמוד", "Start learning"], enroll: ["הירשם לאקדמיה", "Enrol"], cont: ["המשך מהמקום שעצרת", "Continue where you stopped"],
   heroTag: ["גרור כדי לסובב. לחץ על קלף כדי להיכנס.", "Drag to spin. Press a card to enter."],
   facH: ["הפקולטות", "The faculties"], facP: ["שלוש שנות לימוד. מבחן בסוף כל פקולטה, ודיפלומה בסוף הדרך.", "Three years of study. An exam at the end of each faculty, and a diploma at the end of the road."],
@@ -34,7 +34,7 @@ const S = {
   fav: ["שמור למועדפים", "Save to favourites"], unfav: ["הסר מהמועדפים", "Remove from favourites"],
   demoH: ["הדגמה מונפשת", "Animated demonstration"], diagramH: ["שרטוט", "Diagram"], prev: ["הקודם", "Previous"], next: ["הבא", "Next"], play: ["נגן", "Play"], again: ["מההתחלה", "Restart"],
   ytH: ["הדגמות וידאו", "Video demonstrations"], yt: ["חפש הדגמות ביוטיוב", "Search demonstrations on YouTube"], ytP: ["נפתח בלשונית חדשה. השווה כמה מבצעים שונים.", "Opens in a new tab. Compare several performers."],
-  ytWatch: ["צפה בהדגמה", "Watch a demonstration"], ytOpen: ["פתח ביוטיוב", "Open on YouTube"], ytNote: ["הסרטונים מוזרמים מיוטיוב. השווה כמה מבצעים.", "Videos stream from YouTube. Compare several performers."], ytMethod: ["הדגמת וידאו", "Video demonstration"],
+  ytWatch: ["צפה בהדגמה", "Watch a demonstration"], ytOpen: ["פתח ביוטיוב", "Open on YouTube"], ytNote: ["הדגמה של מבצע אחר מיוטיוב. הפרטים עשויים להיות שונים מעט מהשיעור.", "A demonstration by another performer on YouTube. Details may differ slightly from the lesson."], ytMethod: ["הדגמת וידאו", "Video demonstration"], ytAlt: ["סרטון", "Video"], keyH: ["הסוד במשפט אחד", "The secret in one sentence"], showAll: ["הצג את כל הצעדים", "Show all steps"], guided: ["צעד אחר צעד", "One step at a time"], nextStep: ["הצעד הבא", "Next step"], prevStep: ["הקודם", "Back"], stepW: ["צעד", "Step"], ofW: ["מתוך", "of"],
   tryLab: ["נסה במעבדה", "Try it in the lab"], watchH: ["צפה והתבונן", "Watch and observe"],
   exam: ["מבחן הפקולטה", "Faculty exam"], examP: ["חמש שאלות. ציון עובר: 4 מתוך 5.", "Five questions. Pass mark: 4 out of 5."], takeExam: ["גש למבחן", "Take the exam"], submit: ["הגש", "Submit"],
   passed: ["עברת", "Passed"], failed: ["עוד לא. חזור על השיעורים ונסה שוב.", "Not yet. Review the lessons and try again."], score: ["ציון", "Score"], retry: ["נסה שוב", "Try again"],
@@ -56,7 +56,7 @@ const S = {
   footP: ["אתר לימודי עצמאי. הקסם הוא אמנות של בידור בהסכמה.", "An independent educational site. Magic is an art of consensual entertainment."],
   install: ["התקן כאפליקציה", "Install as an app"], welcome: ["ברוך הבא לאקדמיה", "Welcome to the academy"], xpGain: ["נקודות", "points"],
   admH: ["מבחן הקבלה", "The entrance test"], admP: ["חמש שאלות קצרות. בסוף נמליץ לך על הפקולטה שכדאי להתחיל בה.", "Five short questions. At the end we recommend the faculty to begin with."], admR: ["ההמלצה שלנו", "Our recommendation"], goFac: ["עבור לפקולטה", "Go to the faculty"],
-  aboutH: ["על האקדמיה", "About the academy"], credH: ["קרדיטים ורישוי", "Credits and licences"], faqH: ["שאלות נפוצות", "Common questions"]
+  aboutH: ["על האקדמיה", "About the academy"], mcH: ["קורס המנטליזם המלא", "The complete mentalism course"], mcP: ["26 שיעורים בחמישה מודולים, לפי הסדר שבו מנטליסט באמת לומד: להשיג מידע, לכפות ולנבא, לקרוא אנשים, להדגים השפעה, ולבנות מופע.", "26 lessons in five modules, in the order a mentalist really learns: obtaining information, forcing and predicting, reading people, demonstrating influence, and building an act."], mcB: ["התחל את הקורס", "Start the course"], credH: ["קרדיטים ורישוי", "Credits and licences"], faqH: ["שאלות נפוצות", "Common questions"]
 };
 const t = k => tx(S[k]);
 MA.t = t;
@@ -116,6 +116,7 @@ P.home = () => {
       <div class="ring" style="--n:${MA.faculties.length}">${MA.faculties.map((f, i) => `<a class="rc" href="#/f/${f.id}" style="--i:${i}" aria-label="${esc(tx(f.t))}"><span class="rf"><b>${f.suit}</b><em>${esc(tx(f.t))}</em><i>${inFac(f.id).length} ${t("lessons")}</i></span></a>`).join("")}</div></div><div class="tag">${t("heroTag")}</div></div>
   </div></section>
   <section class="blk"><div class="wrap"><div class="sec-h"><div><h2>${t("facH")}</h2><p>${t("facP")}</p></div></div>${MA.years.map((y, i) => `<h3 class="year"><span>${i + 1}</span>${esc(tx(y))}</h3><div class="deck">${MA.faculties.filter(f => f.yr === i + 1).map(facCard).join("")}</div>`).join("")}</div></section>
+  <section class="blk"><div class="wrap"><div class="paper"><h2>✺ ${t("mcH")}</h2><p class="lead">${t("mcP")}</p><div class="chips" style="margin:14px 0 18px">${MA.modules.mental2.slice(1).map(m => `<span class="chip">${esc(tx(m[0]))}</span>`).join("")}</div><a class="btn" href="#/l/q0">${t("mcB")}</a> <a class="btn ghost" href="#/f/mental2">${esc(tx(facById("mental2").t))}</a></div></div></section>
   <section class="blk"><div class="wrap two">
     <div class="paper"><h2>${t("dailyH")}</h2><p class="lead">${esc(tx(day))}</p><a class="btn sm" href="#/portal">${t("journalH")}</a></div>
     <div class="paper"><h2>${t("code")}</h2><p class="lead">${esc(tx(byId("f5").steps[0]))}</p><a class="btn sm brass" href="#/l/f5">${esc(tx(byId("f5").t))}</a></div>
@@ -135,17 +136,24 @@ P.f = id => { const f = facById(id); if (!f) return P.home(); const ls = inFac(i
   return `<div class="wrap"><div class="crumbs"><a href="#/">${t("home")}</a> / <a href="#/faculties">${t("faculties")}</a></div>
   <div class="lesson-h"><h1>${f.suit} ${esc(tx(f.t))}</h1><p class="sum">${esc(tx(f.d))}</p>
   <div class="chips mt"><span class="chip">${ls.length} ${t("lessons")}</span><span class="chip">${ls.reduce((a, l) => a + l.min, 0)} ${t("minutes")}</span><span class="chip">${facPct(id)}%</span>${sc >= 4 ? `<span class="chip">✓ ${t("passed")}</span>` : ""}</div></div></div>
-  <section class="blk"><div class="wrap"><div class="deck">${ls.map(lessonCard).join("")}</div>
+  <section class="blk"><div class="wrap">${MA.modules && MA.modules[id] ? MA.modules[id].map((m, i) => `<h3 class="year"><span>${i || "★"}</span>${esc(tx(m[0]))}</h3><div class="deck">${m[1].map(byId).filter(Boolean).map(lessonCard).join("")}</div>`).join("") : `<div class="deck">${ls.map(lessonCard).join("")}</div>`}
   <div class="paper mt"><h2>${t("exam")}</h2><p>${t("examP")}${sc != null ? ` ${t("score")}: ${sc}/5.` : ""}</p><a class="btn" href="#/exam/${id}">${t("takeExam")}</a></div></div></section>`; };
 
 P.l = id => { const l = byId(id); if (!l) return P.home(); const f = facById(l.fac), ls = inFac(l.fac), i = ls.indexOf(l), secret = l.kind === "s";
   const all = MA.lessons, gi = all.indexOf(l), pv = all[gi - 1], nx = all[gi + 1];
   const clip = MA.videos.find(v => v.fac === l.fac) || MA.videos[0];
-  const vq = l.yt || (l.t[1] + " magic tutorial");
-  const vid = `<h2>${t("ytMethod")}</h2><div class="ytbox" data-q="${esc(vq)}"><div class="ytface"><button class="ytgo" aria-label="${t("ytWatch")}">▶</button><span>${t("ytWatch")}</span></div></div><p class="cap">${t("ytNote")} · <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(vq)}">${t("ytOpen")}</a></p>`;
-  const body = `${vid}${l.demo ? `<h2>${t("demoH")}</h2><div class="demo" data-demo="${l.demo}"></div>` : ""}
+  const vq = l.yt || (l.t[1] + " magic tutorial"), ids = MA.vid && MA.vid[l.id];
+  const ytUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(vq)}`;
+  const vid = ids ? `<h2>${t("ytMethod")}</h2><div class="ytbox" data-ids="${ids.join(",")}" data-i="0"><button class="ytface" style="background-image:url(https://i.ytimg.com/vi/${ids[0]}/hqdefault.jpg)" aria-label="${t("ytWatch")}"><span class="ytgo">▶</span></button></div>
+    ${ids.length > 1 ? `<div class="yttabs">${ids.map((x, i) => `<button data-yti="${i}" aria-pressed="${i === 0}">${t("ytAlt")} ${i + 1}</button>`).join("")}</div>` : ""}<p class="cap">${t("ytNote")} · <a target="_blank" rel="noopener" href="${ytUrl}">${t("ytOpen")}</a></p>`
+    : `<p class="mt"><a class="btn sm ghost" target="_blank" rel="noopener" href="${ytUrl}">▶ ${t("yt")}</a></p>`;
+  const key = MA.keys && MA.keys[l.id] ? `<div class="keycard"><small>${t("keyH")}</small><p>${esc(tx(MA.keys[l.id]))}</p></div>` : "";
+  const guided = st.guided !== false;
+  const body = `${key}${ids ? vid : ""}${l.demo ? `<h2>${t("demoH")}</h2><div class="demo" data-demo="${l.demo}"></div>` : ""}
     ${l.diagram ? `<h2>${t("diagramH")}</h2><div class="diagram" data-diagram="${l.diagram}"></div>` : ""}
-    <h2>${secret ? t("method") : t("ideas")}</h2><ol class="steps">${l.steps.map(s => `<li>${esc(tx(s))}</li>`).join("")}</ol>
+    <h2>${secret ? t("method") : t("ideas")}</h2><div class="stepper ${guided ? "guided" : ""}" data-n="${l.steps.length}" data-i="0"><div class="stbar"><span class="stcount">${t("stepW")} <b>1</b> ${t("ofW")} ${l.steps.length}</span><span class="stdots">${l.steps.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</span><button class="stmode" data-act="stmode">${guided ? t("showAll") : t("guided")}</button></div>
+    <ol class="steps">${l.steps.map((s, i) => `<li data-n="${i + 1}" class="${i ? "" : "cur"}">${esc(tx(s))}</li>`).join("")}</ol>
+    <div class="stnav"><button class="btn sm ghost" data-act="stprev" disabled>${t("prevStep")}</button><button class="btn sm" data-act="stnext">${t("nextStep")}</button></div></div>${ids ? "" : vid}
     ${l.why ? `<h2>${t("why")}</h2><div class="note deep">${esc(tx(l.why))}</div>` : ""}
     ${l.script ? `<h2>${t("script")}</h2><blockquote class="script">${esc(tx(l.script))}</blockquote>` : ""}
     ${l.outs ? `<h2>${t("outs")}</h2><div class="note">${esc(tx(l.outs))}</div>` : ""}
@@ -291,7 +299,15 @@ function lightbox(i) { const p = MA.posters[i], d = document.createElement("div"
 
 /* ── Events ── */
 document.addEventListener("click", e => {
-  const yg = e.target.closest(".ytgo"); if (yg) { const box = yg.closest(".ytbox"); box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed?listType=search&list=${encodeURIComponent(box.dataset.q)}&rel=0&modestbranding=1&autoplay=1" title="${esc(t("ytMethod"))}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen loading="lazy"></iframe>`; return; }
+  const yf = e.target.closest(".ytface, [data-yti]"); if (yf) { const tabs = yf.closest(".yttabs"), box = tabs ? tabs.previousElementSibling : yf.closest(".ytbox"), ids = box.dataset.ids.split(",");
+    const i = yf.dataset.yti !== undefined ? +yf.dataset.yti : +box.dataset.i; box.dataset.i = i;
+    if (tabs) [...tabs.children].forEach((b, k) => b.setAttribute("aria-pressed", k === i));
+    box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${ids[i]}?autoplay=1&rel=0&playsinline=1" title="${esc(t("ytMethod"))}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`; return; }
+  const sb = e.target.closest("[data-act^=st]"); if (sb) { const sp = sb.closest(".stepper"), n = +sp.dataset.n; let i = +sp.dataset.i;
+    if (sb.dataset.act === "stmode") { const g = sp.classList.toggle("guided"); st.guided = g; save(); sb.textContent = g ? t("showAll") : t("guided"); }
+    else { i = Math.max(0, Math.min(n - 1, i + (sb.dataset.act === "stnext" ? 1 : -1))); sp.dataset.i = i; }
+    sp.querySelectorAll("ol.steps li").forEach((li, k) => li.classList.toggle("cur", k === i)); sp.querySelectorAll(".stdots i").forEach((d, k) => d.classList.toggle("on", k <= i));
+    sp.querySelector(".stcount b").textContent = i + 1; sp.querySelector("[data-act=stprev]").disabled = i === 0; sp.querySelector("[data-act=stnext]").disabled = i === n - 1; return; }
   const pf = e.target.closest("[data-poster]"); if (pf) return lightbox(+pf.dataset.poster);
   const fb = e.target.closest("[data-filter] button"); if (fb) { $$("button", fb.parentNode).forEach(b => b.setAttribute("aria-pressed", b === fb)); $$(".list .it").forEach(it => it.hidden = fb.dataset.f && it.dataset.fac !== fb.dataset.f); return; }
   const fl = e.target.closest(".flip"); if (fl) return fl.classList.toggle("on");
