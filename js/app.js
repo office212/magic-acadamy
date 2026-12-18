@@ -16,11 +16,12 @@ const S = {
   library: ["ספרייה", "Library"], glossary: ["מילון", "Glossary"], theatre: ["תיאטרון", "Theatre"], museum: ["מוזיאון הכרזות", "Poster Museum"], portal: ["הפורטל שלי", "My Portal"],
   more: ["עוד", "More"], search: ["חיפוש", "Search"], admissions: ["מבחן קבלה", "Entrance Test"], code: ["קוד הקוסמים", "The Code"], about: ["על האקדמיה", "About"],
   over: ["נוסדה למען מי שרוצה לדעת איך", "Founded for those who want to know how"],
-  h1a: ["האקדמיה", "The Magic"], h1b: ["לקוסמים", "Academy"], h1c: ["תשע פקולטות. סוד אחד בכל שיעור.", "Nine faculties. One secret per lesson."],
-  heroP: ["לימודי קסם מסודרים כמו תואר: קלפים, מטבעות, מנטליזם, אשליות במה, תיאוריה ומדע. כל שיעור מסביר את האפקט, את השיטה צעד אחר צעד, את הטעויות הנפוצות ואת התרגיל.", "Magic taught like a degree: cards, coins, mentalism, stage illusion, theory and science. Every lesson gives the effect, the method step by step, the common mistakes and the drill."],
+  h1a: ["האקדמיה", "The Magic"], h1b: ["לקוסמים", "Academy"], h1c: ["מהסוד הראשון עד הבמה.", "From the first secret to the stage."],
+  heroP: ["תואר של שלוש שנים בקסם ובמנטליזם: 14 פקולטות, 96 שיעורים, ושני מופעים שלמים בסוף. כל שיעור חושף את השיטה צעד אחר צעד, מסביר למה היא מטעה, ונותן טקסט, מוצאים ותרגיל.", "A three-year degree in magic and mentalism: 14 faculties, 96 lessons, and two complete acts at the end. Every lesson exposes the method step by step, explains why it deceives, and gives a script, outs and a drill."],
   start: ["התחל ללמוד", "Start learning"], enroll: ["הירשם לאקדמיה", "Enrol"], cont: ["המשך מהמקום שעצרת", "Continue where you stopped"],
-  heroTag: ["צפה בידיים", "Watch the hands"],
-  facH: ["תשע הפקולטות", "The nine faculties"], facP: ["בחר ענף והתקדם שיעור אחר שיעור. מבחן בסוף כל פקולטה מזכה בתעודה.", "Choose a branch and move lesson by lesson. An exam at the end of each faculty earns a certificate."],
+  heroTag: ["גרור כדי לסובב. לחץ על קלף כדי להיכנס.", "Drag to spin. Press a card to enter."],
+  facH: ["הפקולטות", "The faculties"], facP: ["שלוש שנות לימוד. מבחן בסוף כל פקולטה, ודיפלומה בסוף הדרך.", "Three years of study. An exam at the end of each faculty, and a diploma at the end of the road."],
+  why: ["למה זה מטעה", "Why it deceives"], script: ["טקסט לדוגמה", "Sample script"], outs: ["אם משהו משתבש", "If something goes wrong"], turn: ["לחץ כדי להפוך", "Press to turn"], planB: ["תוכנית הלימודים", "The study plan"],
   lessons: ["שיעורים", "lessons"], minutes: ["דק׳", "min"], level: ["רמה", "Level"], lv: [["מתחיל", "Beginner"], ["בינוני", "Intermediate"], ["מתקדם", "Advanced"]],
   dailyH: ["האתגר של היום", "Today's challenge"], labsH: ["מעבדות אינטראקטיביות", "Interactive labs"], labsP: ["קסמים שהאתר מבצע עליך, סימולטורים ומבחני קשב.", "Tricks the site performs on you, simulators and attention tests."],
   museumH: ["מתור הזהב של הקסם", "From the golden age of magic"], museumP: ["כרזות ליתוגרפיה ותצלומים מקוריים, 1845 עד 1915. הכול בנחלת הכלל.", "Original lithograph posters and photographs, 1845 to 1915. All in the public domain."],
@@ -110,9 +111,10 @@ P.home = () => {
   return `<section class="hero"><div class="wrap playbill">
     <div class="bill-type"><div class="over">${t("over")}</div><h1><span>${t("h1a")}</span><span>${t("h1b")}</span><span class="l2">${t("h1c")}</span></h1><div class="rule"></div><p>${t("heroP")}</p>
       <div class="bill-cta"><a class="btn" href="#/l/${nextL.id}">${started ? t("cont") : t("start")}</a><a class="btn ghost" href="#/${st.name ? "portal" : "admissions"}">${st.name ? t("portal") : t("admissions")}</a></div></div>
-    <div class="arch"><img src="${MA.heroVideo.p}" alt="" onerror="this.remove()"><video src="${MA.heroVideo.v}" autoplay muted loop playsinline></video><div class="tag">${t("heroTag")}</div></div>
+    <div class="scene" data-ring><div class="world"><div class="arch"><img src="${MA.heroVideo.p}" alt="" onerror="this.remove()"><video src="${MA.heroVideo.v}" autoplay muted loop playsinline></video></div>
+      <div class="ring" style="--n:${MA.faculties.length}">${MA.faculties.map((f, i) => `<a class="rc" href="#/f/${f.id}" style="--i:${i}" aria-label="${esc(tx(f.t))}"><span class="rf"><b>${f.suit}</b><em>${esc(tx(f.t))}</em><i>${inFac(f.id).length} ${t("lessons")}</i></span></a>`).join("")}</div></div><div class="tag">${t("heroTag")}</div></div>
   </div></section>
-  <section class="blk"><div class="wrap"><div class="sec-h"><div><h2>${t("facH")}</h2><p>${t("facP")}</p></div></div><div class="deck">${MA.faculties.map(facCard).join("")}</div></div></section>
+  <section class="blk"><div class="wrap"><div class="sec-h"><div><h2>${t("facH")}</h2><p>${t("facP")}</p></div></div>${MA.years.map((y, i) => `<h3 class="year"><span>${i + 1}</span>${esc(tx(y))}</h3><div class="deck">${MA.faculties.filter(f => f.yr === i + 1).map(facCard).join("")}</div>`).join("")}</div></section>
   <section class="blk"><div class="wrap two">
     <div class="paper"><h2>${t("dailyH")}</h2><p class="lead">${esc(tx(day))}</p><a class="btn sm" href="#/portal">${t("journalH")}</a></div>
     <div class="paper"><h2>${t("code")}</h2><p class="lead">${esc(tx(byId("f5").steps[0]))}</p><a class="btn sm brass" href="#/l/f5">${esc(tx(byId("f5").t))}</a></div>
@@ -126,7 +128,7 @@ P.home = () => {
 };
 const labCard = l => `<a class="pcard" href="#/lab/${l.id}"><span class="idx"><span>${l.ic}</span></span>${st.labs[l.id] ? `<span class="tick">✓</span>` : ""}<h3>${esc(tx(l.t))}</h3><p>${esc(tx(l.d))}</p><span class="foot"><span>${t("labW")}</span><span>+15</span></span></a>`;
 
-P.faculties = () => head(t("facH"), t("facP")) + `<section class="blk"><div class="wrap"><div class="deck">${MA.faculties.map(facCard).join("")}</div></div></section>`;
+P.faculties = () => head(t("facH"), t("facP")) + `<section class="blk"><div class="wrap">${MA.years.map((y, i) => `<h3 class="year"><span>${i + 1}</span>${esc(tx(y))}</h3><div class="deck">${MA.faculties.filter(f => f.yr === i + 1).map(facCard).join("")}</div>`).join("")}<p class="mt"><a class="btn brass" href="#/l/r1">${t("planB")}</a></p></div></section>`;
 
 P.f = id => { const f = facById(id); if (!f) return P.home(); const ls = inFac(id), sc = st.exams[id];
   return `<div class="wrap"><div class="crumbs"><a href="#/">${t("home")}</a> / <a href="#/faculties">${t("faculties")}</a></div>
@@ -141,6 +143,9 @@ P.l = id => { const l = byId(id); if (!l) return P.home(); const f = facById(l.f
   const body = `${l.demo ? `<h2>${t("demoH")}</h2><div class="demo" data-demo="${l.demo}"></div>` : ""}
     ${l.diagram ? `<h2>${t("diagramH")}</h2><div class="diagram" data-diagram="${l.diagram}"></div>` : ""}
     <h2>${secret ? t("method") : t("ideas")}</h2><ol class="steps">${l.steps.map(s => `<li>${esc(tx(s))}</li>`).join("")}</ol>
+    ${l.why ? `<h2>${t("why")}</h2><div class="note deep">${esc(tx(l.why))}</div>` : ""}
+    ${l.script ? `<h2>${t("script")}</h2><blockquote class="script">${esc(tx(l.script))}</blockquote>` : ""}
+    ${l.outs ? `<h2>${t("outs")}</h2><div class="note">${esc(tx(l.outs))}</div>` : ""}
     ${l.tips ? `<h2>${t("tips")}</h2>${l.tips.map(s => `<div class="note good">${esc(tx(s))}</div>`).join("")}` : ""}
     ${l.err ? `<h2>${t("errs")}</h2>${l.err.map(s => `<div class="note">${esc(tx(s))}</div>`).join("")}` : ""}
     <h2>${t("drill")}</h2><div class="note drill">${esc(tx(l.drill))}</div>
@@ -150,7 +155,7 @@ P.l = id => { const l = byId(id); if (!l) return P.home(); const f = facById(l.f
     <div class="chips mt"><span class="chip">${pips(l.lvl)} ${esc(tx(S.lv[l.lvl - 1]))}</span><span class="chip">${l.min} ${t("minutes")}</span><span class="chip">+${20 * l.lvl} ${t("xpGain")}</span></div></div>
   <div class="lesson-grid"><article class="paper">
     ${l.fx ? `<h2>${t("effect")}</h2><p class="lead">${esc(tx(l.fx))}</p>` : ""}${l.need ? `<h2>${t("need")}</h2><p>${esc(tx(l.need))}</p>` : ""}
-    ${secret && !st.open[l.id] ? `<div class="curtain"><h3>${t("curtainH")}</h3><p>${t("curtainP")}</p><button class="btn brass" data-act="open" data-id="${l.id}">${t("swear")}</button></div>` : body}
+    ${secret && !st.open[l.id] ? `<div class="curtain"><i class="cl"></i><i class="cr"></i><div class="cin"><h3>${t("curtainH")}</h3><p>${t("curtainP")}</p><button class="btn brass" data-act="open" data-id="${l.id}">${t("swear")}</button></div></div>` : body}
   </article>
   <aside class="side">
     <div class="box"><button class="btn ${st.done[l.id] ? "ghost" : ""}" style="width:100%" data-act="done" data-id="${l.id}">${st.done[l.id] ? "✓ " + t("done") : t("markDone")}</button>
@@ -173,7 +178,7 @@ P.lab = id => { const l = MA.labs.find(x => x.id === id); if (!l) return P.labs(
 
 P.history = () => head(t("history"), t("histP")) + `<section class="blk"><div class="wrap"><div class="tl">${MA.timeline.map(e => `<article><h3>${e.y}</h3><p>${esc(tx(e.e))}</p></article>`).join("")}</div>
   <p class="mt"><a class="btn brass" href="#/hall">${t("hall")}</a> <a class="btn ghost" href="#/museum">${t("museum")}</a></p></div></section>`;
-P.hall = () => head(t("hall"), t("hallP")) + `<section class="blk"><div class="wrap"><div class="hall">${MA.hall.map(p => `<article><span class="mono">${esc(tx(p.n).replace(/^(ה|The )/, "")[0])}</span><h3>${esc(tx(p.n))}</h3><div class="yr">${p.y}</div><div class="role">${esc(tx(p.r))}</div><p>${esc(tx(p.b))}</p></article>`).join("")}</div></div></section>`;
+P.hall = () => head(t("hall"), t("hallP")) + `<section class="blk"><div class="wrap"><div class="hall">${MA.hall.map(p => `<article class="flip" tabindex="0" role="button" aria-label="${esc(tx(p.n))}"><div class="fin"><div class="ff"><span class="mono">${esc(tx(p.n).replace(/^(ה|The )/, "")[0])}</span><h3>${esc(tx(p.n))}</h3><div class="yr">${p.y}</div><div class="role">${esc(tx(p.r))}</div><small>${t("turn")}</small></div><div class="fb"><h3>${esc(tx(p.n))}</h3><p>${esc(tx(p.b))}</p></div></div></article>`).join("")}</div></div></section>`;
 P.library = () => head(t("library"), t("libP")) + `<section class="blk"><div class="wrap"><div class="filter" data-filter="lib"><button aria-pressed="true" data-f="">${t("allF")}</button>${MA.faculties.map(f => `<button aria-pressed="false" data-f="${f.id}">${esc(tx(f.t))}</button>`).join("")}</div>
   <div class="list">${MA.library.map(b => `<div class="it" data-fac="${b.fac}"><h3 dir="ltr" style="text-align:start">${esc(b.t)}</h3><span class="meta">${b.y}</span><p><b dir="ltr">${esc(b.a)}</b> · ${pips(b.lvl)}<br>${esc(tx(b.d))}</p></div>`).join("")}</div></div></section>`;
 P.glossary = () => head(t("glossary"), t("glP")) + `<section class="blk"><div class="wrap"><div class="filter"><input type="search" data-gl placeholder="${t("filterPh")}" aria-label="${t("filterPh")}"></div>
@@ -188,7 +193,7 @@ P.portal = () => {
   return head(t("portal"), t("portalP")) + `<section class="blk"><div class="wrap">
   <div class="idcard"><div class="av">${esc(st.name[0])}</div><div><small>${t("brand")}</small><h2>${esc(st.name)}</h2><small>${t("student")} ${no} · ${t("since")} ${new Date(st.joined).toLocaleDateString(st.lang === "he" ? "he-IL" : "en-GB")}</small><div class="chips" style="margin-top:8px"><span class="chip">${esc(tx(S.ranks[r]))}</span></div></div></div>
   <div class="mt"><div class="xp"><i style="width:${pct}%"></i></div><p class="cap">${x} ${t("xp")}${nxt ? ` · ${nxt - x} ${t("nextRank")}: ${esc(tx(S.ranks[r + 1]))}` : ""}</p></div>
-  <div class="stats"><div><b>${Object.keys(st.done).length}/${MA.lessons.length}</b><span>${t("lessonsDone")}</span></div><div><b>${examsPassed()}/9</b><span>${t("examsPassed")}</span></div><div><b>${streak()}</b><span>${t("streak")}</span></div><div><b>${minutes()}</b><span>${t("practice")}</span></div></div>
+  <div class="stats"><div><b>${Object.keys(st.done).length}/${MA.lessons.length}</b><span>${t("lessonsDone")}</span></div><div><b>${examsPassed()}/${MA.faculties.length}</b><span>${t("examsPassed")}</span></div><div><b>${streak()}</b><span>${t("streak")}</span></div><div><b>${minutes()}</b><span>${t("practice")}</span></div></div>
   <div class="two"><div class="paper"><h2>${t("journalH")}</h2><div class="timer" data-timer>00:00</div><div class="form mt"><label>${t("what")}<input data-what maxlength="80"></label><button class="btn" data-act="timer">${t("timerStart")}</button></div>
     <div class="mt">${st.journal.length ? `<table class="tr">${st.journal.slice(-8).reverse().map(j => `<tr><td>${j.d}</td><td>${esc(j.w || "")}</td><td>${j.min} ${t("minutes")}</td></tr>`).join("")}</table>` : `<p class="mute">${t("emptyJ")}</p>`}</div></div>
   <div class="paper"><h2>${t("transcript")}</h2><table class="tr"><tr><th>${t("faculty")}</th><th>${t("progress")}</th><th>${t("examCol")}</th></tr>${MA.faculties.map(f => `<tr><td><a href="#/f/${f.id}">${esc(tx(f.t))}</a></td><td>${facPct(f.id)}%</td><td>${st.exams[f.id] != null ? st.exams[f.id] + "/5" : "—"}</td></tr>`).join("")}</table>
@@ -239,7 +244,7 @@ function render() {
   $$("[data-demo]", app).forEach(el => MA.demo(el, el.dataset.demo));
   $$("[data-diagram]", app).forEach(el => MA.diagram(el, el.dataset.diagram));
   $$("[data-lab]", app).forEach(el => MA.runLab(el, el.dataset.lab));
-  stopTimer(true); window.scrollTo(0, 0); touchDay();
+  stopTimer(true); window.scrollTo(0, 0); touchDay(); MA.fx && MA.fx.scan();
   const h = route !== "home" && $("h1", app); if (h) document.title = h.textContent.trim() + " · " + t("brand");
 }
 MA.render = render;
@@ -260,7 +265,7 @@ async function diploma() {
   g.fillStyle = "#1A140D"; g.font = "400 36px Heebo"; g.fillText(t("dipLine"), 800, 640);
   g.fillStyle = "#9E2412"; g.font = "900 84px 'Frank Ruhl Libre'"; g.fillText(tx(S.ranks[rankIx()]), 800, 760);
   g.fillStyle = "#1A140D"; g.font = "500 30px Heebo";
-  g.fillText(`${t("lessonsDone")}: ${Object.keys(st.done).length}/${MA.lessons.length}   ${t("examsPassed")}: ${examsPassed()}/9   ${t("xp")}: ${xp()}`, 800, 860);
+  g.fillText(`${t("lessonsDone")}: ${Object.keys(st.done).length}/${MA.lessons.length}   ${t("examsPassed")}: ${examsPassed()}/${MA.faculties.length}   ${t("xp")}: ${xp()}`, 800, 860);
   g.fillText(new Date().toLocaleDateString(rtl ? "he-IL" : "en-GB", { year: "numeric", month: "long", day: "numeric" }), 800, 920);
   g.beginPath(); g.arc(800, 1000, 44, 0, 7); g.fillStyle = "#D4381F"; g.fill(); g.fillStyle = "#EFE3C4"; g.font = "900 54px serif"; g.fillText("★", 800, 1019);
   const a = document.createElement("a"); a.download = "magic-academy-diploma.png"; a.href = c.toDataURL("image/png"); a.click();
@@ -286,10 +291,11 @@ function lightbox(i) { const p = MA.posters[i], d = document.createElement("div"
 document.addEventListener("click", e => {
   const pf = e.target.closest("[data-poster]"); if (pf) return lightbox(+pf.dataset.poster);
   const fb = e.target.closest("[data-filter] button"); if (fb) { $$("button", fb.parentNode).forEach(b => b.setAttribute("aria-pressed", b === fb)); $$(".list .it").forEach(it => it.hidden = fb.dataset.f && it.dataset.fac !== fb.dataset.f); return; }
+  const fl = e.target.closest(".flip"); if (fl) return fl.classList.toggle("on");
   const b = e.target.closest("[data-act]"); if (!b) return; const a = b.dataset.act, id = b.dataset.id;
   if (a === "lang") { st.lang = st.lang === "he" ? "en" : "he"; st.langSwitched = true; save(); render(); }
   else if (a === "search") openSearch();
-  else if (a === "open") { st.open[id] = 1; save(); render(); }
+  else if (a === "open") { const c = b.closest(".curtain"), y = scrollY; c.classList.add("opening"); setTimeout(() => { st.open[id] = 1; save(); render(); scrollTo(0, y); }, matchMedia("(prefers-reduced-motion:reduce)").matches ? 0 : 900); }
   else if (a === "done") { if (st.done[id]) delete st.done[id]; else { st.done[id] = Date.now(); toast(`+${20 * byId(id).lvl} ${t("xpGain")}`); } save(); const y = scrollY; render(); scrollTo(0, y); }
   else if (a === "fav") { st.fav = st.fav.includes(id) ? st.fav.filter(x => x !== id) : [...st.fav, id]; save(); const y = scrollY; render(); scrollTo(0, y); }
   else if (a === "timer") { if (tm) return stopTimer(); t0 = Date.now(); b.textContent = t("timerStop"); tm = setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000), el = $("[data-timer]"); if (el) el.textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }, 500); }
@@ -301,6 +307,7 @@ document.addEventListener("keydown", e => {
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); if (!$(".search")) openSearch(); }
   if (e.key === "Escape") $(".lightbox")?.remove();
   if (e.key === "Enter" && e.target.matches?.("[data-poster]")) lightbox(+e.target.dataset.poster);
+  if (e.key === "Enter" && e.target.matches?.(".flip")) e.target.classList.toggle("on");
 });
 document.addEventListener("input", e => {
   if (e.target.dataset.note) { st.notes[e.target.dataset.note] = e.target.value; save(); }
