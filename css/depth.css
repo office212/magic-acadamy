@@ -119,13 +119,6 @@ ol.steps li::before{box-shadow:0 3px 0 #000,0 7px 10px rgba(0,0,0,.35);backgroun
 }
 @media(prefers-reduced-motion:reduce){.curtain .cl,.curtain .cr,.flip .fin{transition:none}}
 
-/* ── Video facade as a reliable link ── */
-.ytbox{display:block;text-decoration:none;color:var(--paper);aspect-ratio:16/9;border-radius:10px;overflow:hidden;border:1px solid rgba(201,160,74,.5);margin:8px 0;box-shadow:0 3px 0 #000,0 16px 28px rgba(0,0,0,.4)}
-.ytbox .ytface{position:absolute;inset:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer;background:radial-gradient(circle at 50% 38%,#1F6350,#07130F 75%);color:var(--paper);font-weight:600;border:0}
-.ytbox .ytgo{width:74px;height:74px;border-radius:50%;background:var(--verm);color:#FFF6E3;border:3px solid #FFF6E3;font-size:1.6rem;display:grid;place-items:center;padding-inline-start:5px;box-shadow:0 6px 0 var(--verm-deep),0 12px 20px rgba(0,0,0,.5);transition:transform .15s}
-.ytbox:hover .ytgo{transform:scale(1.07)}
-.ytbox .ytface small{font-size:.8rem;color:var(--mute);font-weight:500;max-width:30em;text-align:center;padding:0 12px;line-height:1.4}
-
 /* ── Interactive mentalism demos ── */
 .idemo{background:radial-gradient(ellipse at 50% 0,#1F6350,#0E3229 75%);border:2px solid var(--ink);border-radius:10px;padding:16px;margin:14px 0;color:var(--paper);box-shadow:0 3px 0 #000,0 20px 34px rgba(0,0,0,.45)}
 .idemo .ista{min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}

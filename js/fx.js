@@ -13,7 +13,10 @@ function reveal() {
   document.querySelectorAll("#app .pcard, #app .paper, #app .hall article, #app .tl article, #app .museum figure, #app .theatre > div, #app .gl dl, #app .list .it, #app .badge, #app .lab, #app h3.year").forEach(el => {
     if (el.dataset.rv !== undefined) return;
     const p = el.parentNode, n = groups.get(p) || 0; groups.set(p, n + 1);
-    el.dataset.rv = ""; el.style.setProperty("--d", Math.min(n, 8) * 55 + "ms"); io.observe(el);
+    el.dataset.rv = ""; el.style.setProperty("--d", Math.min(n, 8) * 55 + "ms");
+    /* A sheet taller than the screen is shown at once: tilted, its top edge can project below the viewport and never intersect. */
+    if (el.offsetHeight > innerHeight * .8) { el.classList.add("in"); return; }
+    io.observe(el);
   });
 }
 
@@ -42,6 +45,8 @@ function loop(ts) {
   const dt = Math.min(.05, (ts - last) / 1000 || 0); last = ts;
   if (!drag) { ang += vel * dt; const idle = calm ? 0 : -7; vel += (idle - vel) * Math.min(1, dt * 1.2); }
   ring.style.setProperty("--a", ang.toFixed(2) + "deg");
+  /* Cards turned away from the viewer show their back only: hides front text that would read mirrored. */
+  const cs = ring.children, n = cs.length; for (let i = 0; i < n; i++) cs[i].classList.toggle("away", Math.cos((ang + i * 360 / n) * Math.PI / 180) < .1);
   raf = requestAnimationFrame(loop);
 }
 window.addEventListener("pointermove", e => { if (!drag || !ring || !ring.isConnected) return; const dx = e.clientX - drag.x; if (Math.abs(dx) > 6) moved = true;

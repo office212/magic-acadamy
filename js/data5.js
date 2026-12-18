@@ -1,5 +1,5 @@
 /* Academy data, part 5: the full mentalism course (new lessons and modules),
-   one-sentence secrets for every trick, and verified demonstration videos. */
+   one-sentence secrets for every trick, and demonstration videos (see js/media.js). */
 (() => {
 const L = (id, fac, lvl, min, kind, t, sum, o) => MA.lessons.push(Object.assign({ id, fac, lvl, min, kind, t, sum }, o));
 
@@ -328,18 +328,6 @@ q10: ["המילה הראשונה בכל שאלה היא ספרה.", "The first w
 q12: ["לפתק האמיתי יש שתי שפות קרועות, כי הוא הגיע מאמצע הדף.", "The real slip has two torn edges, because it came from the middle of the sheet."]
 };
 
-/* Demonstration videos on YouTube, found by search. The first of each list was checked as embeddable. */
-MA.vid = {
-c2: ["GDNUQAhnE6I", "77SucSqStFU", "Dv9z0_V9YDI"], c3: ["WLKIofoxdSI", "vk7ES7k-GIc", "gJ3PSjHGhjI"], c4: ["HL6IYnOHVTA", "qldal1q_ZQA", "HCcRHW7SiqE"],
-c5: ["Gjd4EDm3EWU", "Q99zAKJRyks", "wWzaBqm5GBk"], c6: ["0r6MIQhOoJM", "Wi6JS38Ra0c", "WmqFEatLpn0"], c7: ["QHQCrJAFWLQ", "M4gRP59DjhU", "hT2V1ISvAZA"],
-c8: ["46RMsyHWe30", "B1_bvmUR3yA", "8S3bcBMlxEM"], m1: ["3zBS6TL9BIM", "FXgT_pOve3o", "hGtEhVNMyYM"], m2: ["qdgZEeUxHZM", "nvRfSoxfwaI", "G7QaSQzHYY0"],
-m3: ["nzjbVBskNvQ", "1lD4DW-NTMM", "S7EvOVdpTIs"], m4: ["i4NgPUuZrlU", "N5avBEpkkWo", "nRBVnbUfzXA"], m5: ["1aPsfnp9A-A", "TmbZrMxomsg", "AQ6lSDEkiV4"],
-m6: ["paEjJpM9jW4", "SP2T8Hltr2I", "If-pzNKVg8Q"], k1: ["1YLlJjTR3rY", "AY1ZY1unIuc", "qIofpXu0Sus"], k2: ["_FpTAWpdmSU", "vtKlue9W7XA", "oGI2eax8reQ"],
-k3: ["rTFYXT01TUk", "kZFwbk99sZA", "364N3nQJDNk"], k4: ["xOUOGWsQVKk", "rZDwf-A8CKE", "yMXPNIj9JTQ"], k5: ["A1Qxg3FsmgU", "6ifA95Fzwqk", "cTfH0337hds"],
-d1: ["sjILsOGLVUY", "WEhcw08_kss", "0kxSPJzKYkg"], d2: ["706jHqopGto", "535g3Iqh0XA", "Ngsk-HPoiVY"], d7: ["8npgI5I_JYA", "5-17JPjIcek", "9VWAxm3xuQE"],
-d8: ["_OfeDK6rETA"], d10: ["e_RJIHk4K8c"], g1: ["HCpx62t0qkc", "38vgbvhsA9o", "_q6-QtXgrZ8"], q1: ["HCpx62t0qkc", "38vgbvhsA9o"],
-g3: ["slVbLE_VPeE", "FRKLwkGI8v4", "RbaQxHjpX4g"], g5: ["kh7lQ0u67UQ", "qFYhcla_dVc", "qGyEc8MInTg"], h4: ["NVx9xfOl10o", "xrGoBSsEhbY", "OTj0qHl5XaI"],
-n2: ["ZrbAGTnSQHE", "5M_pu1flS04", "gHjR6-9iA3o"], n1: ["1soO3SBJz80"], q0: ["1soO3SBJz80"]
-};
+/* Demonstration videos live in js/media.js, with the title and channel each one was checked against. */
 
 })();

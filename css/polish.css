@@ -1,0 +1,130 @@
+/* Magic Academy — round 2 polish: state fixes, contrast (WCAG AA), touch targets, phone layout. Loaded last. */
+
+/* The hidden attribute must win over component display rules (.btn, .list .it, .gl dl). */
+[hidden]{display:none!important}
+
+/* ── Suits: spades and clubs are black, hearts and diamonds red ── */
+.pcard .idx.s-r,.pcard.fac .ph b.s-r,.rc b.s-r{color:#B92C16}
+.pcard .idx.s-k,.pcard.fac .ph b.s-k,.rc b.s-k{color:var(--ink)}
+.rc.away .rf{visibility:hidden}
+
+/* ── Buttons and links: contrast ── */
+.btn{background-color:#B92C16;background-image:linear-gradient(180deg,rgba(255,255,255,.1),transparent 46%,rgba(0,0,0,.2))}
+.btn.brass{background-color:var(--brass)}
+.btn.ghost{background-color:transparent;background-image:none}
+.paper a.btn,.note a.btn{color:#FFF6E3}
+.paper a.btn.brass,.paper .btn.brass{color:var(--ink)}
+.paper .btn.ghost,.paper a.btn.ghost{color:var(--ink);border-color:var(--ink)}
+.paper .btn.ghost:hover{background:rgba(26,20,13,.08)}
+.btn:disabled,.btn[disabled]{background:#5D6B64;background-image:none;color:#F3EBD6;border-color:#2B332F;box-shadow:none;cursor:not-allowed;transform:none;opacity:1}
+.btn.ghost:disabled{background:transparent;color:#C8D6CD;border:2px dashed #9DB5A8}
+.paper .btn.ghost:disabled{color:#5B4E38;border:2px dashed #5B4E38}
+.paper .cap,.paper .ytmeta{color:#5B4E38}
+.cap,.ytmeta{color:#B7CBC0}
+.pcard .foot{color:#55482F}
+.big-reveal{color:#B92C16}
+.stdots i.on{background:#B92C16}
+.linkbtn{background:none;border:0;padding:10px 6px;min-height:44px;color:var(--brass-lit);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--brass-lit);outline-offset:3px}
+.paper :focus-visible,.pcard:focus-visible,.idcard :focus-visible{outline-color:var(--ink);box-shadow:0 0 0 6px #FFF6E3}
+label.btn:focus-within{outline:3px solid var(--ink);outline-offset:3px}
+
+/* ── Touch targets: 44px and up ── */
+.ibtn{min-height:44px;min-width:44px}
+.btn.sm{min-height:44px}
+.filter button,.ytpick button,.stmode{min-height:44px}
+footer .cols a,.crumbs a,.more{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
+.search a{min-height:48px;display:flex;align-items:center}
+nav.tabs a{min-height:56px;justify-content:center}
+
+/* ── Video: poster first, player only on press ── */
+.ytset{margin:8px 0 4px}
+.ytmeta{font-size:.9rem;margin:6px 0 0;line-height:1.5}
+.ytmeta a{font-weight:700;white-space:nowrap}
+.ytpick{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.ytpick button{border:2px solid var(--ink);background:#FFF9E8;color:var(--ink);border-radius:99px;padding:5px 16px;font-weight:700;font-size:.9rem}
+.ytpick button[aria-pressed=true]{background:var(--ink);color:#FFF6E3}
+.nodemo{border:2px dashed #5B4E38;border-radius:8px;padding:14px 16px;margin:8px 0}
+.nodemo p{margin:0 0 10px;color:#3D3322}
+.theatre .ytbox{margin-top:0}
+.theatre h3 a{text-decoration:none}
+.theatre h3 a:hover{text-decoration:underline}
+
+/* ── Library ── */
+.libstat{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-6px 0 12px;color:#C8D6CD;font-weight:600;min-height:44px}
+.list .it .bk{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.bktag{display:inline-block;border-radius:99px;padding:2px 10px;font-size:.78rem;font-weight:700;border:1.5px solid currentColor;white-space:nowrap}
+.bktag.free{color:#9BE0C3}.bktag.borrow{color:var(--brass-lit)}.bktag.record{color:#C8D6CD}
+.paper .bktag.free{color:#1F5A47}.paper .bktag.borrow{color:#6B4E0E}.paper .bktag.record{color:#5B4E38}
+.reads{padding-inline-start:1.2em;margin:0 0 8px}
+.reads li{margin-bottom:6px}
+
+/* ── Exam, search, backup ── */
+.quiz fieldset.q{border:0;padding:0;margin:0 0 22px;min-width:0}
+.quiz fieldset.q legend{font-family:var(--body);font-size:1.08rem;font-weight:700;margin-bottom:10px;padding:0}
+.quiz label{min-height:44px}
+.quiz label:has(input:disabled){cursor:default}
+.search .srow{display:flex;gap:10px;align-items:stretch}
+.search .srow input{flex:1;min-width:0}
+.search .srow .btn{min-height:0;box-shadow:none}
+.backup .bill-cta{margin-top:8px}
+label.btn{cursor:pointer}
+
+/* ── Phone ── */
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+@media(min-width:941px){body{padding-bottom:0}}
+html,body{overflow-x:clip}
+@media(max-width:860px){
+  .scene{order:0;height:290px;margin-top:0}
+  .hero{padding:14px 0 26px}
+  .bill-type .over{font-size:.95rem;margin-bottom:6px}
+  .bill-type h1{font-size:clamp(2.5rem,12.5vw,4rem)}
+  .bill-type .rule{margin:14px auto 12px;height:8px}
+  .bill-type p{font-size:1rem;line-height:1.55}
+  .bill-cta{gap:10px;margin-top:14px}
+  section.blk{padding:28px 0}
+  .sec-h{margin-bottom:14px}
+  h3.year{margin:22px 0 12px}
+}
+@media(max-width:640px){
+  .wrap{padding:0 16px}
+  .bar .wrap{gap:6px;height:58px}
+  .brand{min-width:0;font-size:1.02rem;gap:8px}
+  .brand span{overflow:hidden;text-overflow:ellipsis}
+  .brand svg{width:30px;height:30px}
+  .ibtn{padding:0 8px}
+  .lesson-h h1{font-size:clamp(1.8rem,8vw,2.6rem);margin-bottom:8px}
+  .lesson-h .sum{font-size:1.02rem}
+  .crumbs{margin:12px 0 4px}
+  .deck{grid-template-columns:1fr;gap:10px}
+  .pcard,.pcard[style]{min-height:0!important;padding:12px 14px}
+  .pcard:not(.fac){display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:start}
+  .pcard:not(.fac) .idx{grid-row:1/span 3;min-width:30px;padding-top:2px}
+  .pcard:not(.fac) h3{margin:0 0 3px;font-size:1.14rem;grid-column:2;padding-inline-end:30px}
+  .pcard:not(.fac) p{grid-column:2;font-size:.88rem;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .pcard:not(.fac) .foot{grid-column:2;padding-top:6px;margin-top:0}
+  .pcard .tick{top:10px;inset-inline-end:10px;width:24px;height:24px;font-size:.85rem}
+  .pcard.fac{flex-direction:row;padding:0}
+  .pcard.fac .ph{flex:none;width:92px;height:auto;min-height:104px;border-bottom:0;border-inline-end:2px solid var(--ink);border-radius:0}
+  .pcard.fac .ph::before{font-size:3rem}
+  .pcard.fac .ph b{inset-inline-start:6px;bottom:6px;width:32px;height:32px;font-size:1rem}
+  .pcard.fac .bd{padding:10px 12px;min-width:0}
+  .pcard.fac .bd h3{margin:0 0 3px;font-size:1.14rem}
+  .pcard.fac .bd p{font-size:.88rem;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .pcard.fac .foot{padding-top:8px}
+  .pcard:hover,[dir=rtl] .pcard:hover{transform:none}
+  .chipsrow{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:2px 16px 6px;scroll-snap-type:x proximity;margin-bottom:8px}
+  .chipsrow::-webkit-scrollbar{display:none}
+  .chipsrow button{flex:none;white-space:nowrap;scroll-snap-align:start}
+  .list .it{padding:12px 14px}
+  .theatre{grid-template-columns:1fr}
+  .pn .btn{width:100%;min-height:48px;padding:8px 14px;text-align:center}
+  .stnav .btn{flex:1}
+  footer{margin-top:28px;padding:20px 0 12px}
+  .toast{bottom:calc(96px + env(safe-area-inset-bottom))}
+  .idcard{grid-template-columns:1fr;text-align:center;justify-items:center}
+  table.tr{font-size:.92rem}
+}
+.ytt{display:block;font-weight:600;text-align:start}
+html.fx .paper[data-rv]:not(.in){transform:translateY(20px)}
+.hall .mono{letter-spacing:0}

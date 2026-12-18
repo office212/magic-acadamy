@@ -75,7 +75,7 @@ An online academy for learning magic, built like a real school: faculties, lesso
 
 **University features**: student card, six ranks, points, day streak, ten badges, a faculty exam for every branch, a transcript, a downloadable diploma, a practice journal with a timer, an entrance test, site-wide search, favourites and backup export.
 
-**Fourteen interactive labs**: the 21 card trick performed on you, binary number cards, 1089, a psychological force, an attention test, change blindness, simulators for the Gilbreath principle, the Kruskal count, the faro shuffle and the Si Stebbins stack, plus trainers for the instant magic square, the weekday of any date, cube roots and the forcing matrix.
+**Fifteen interactive labs**: the 21 card trick performed on you, binary number cards, 1089, a psychological force, an attention test, change blindness, simulators for the Gilbreath principle, the Kruskal count, the faro shuffle and the Si Stebbins stack, plus trainers for the instant magic square, the weekday of any date, cube roots and the forcing matrix.
 
 **Three years of study**: year one covers foundations, cards, coins, close-up and mathematical magic. Year two adds mentalism, showmanship, the science of illusion, stage illusion and professional-level cards and close-up. Year three is professional mentalism (centre tear, billet work, nail writer, pre-show, the Hoy book test, contact mind reading), memory feats, and the road to the stage: a 36-week plan and two complete acts with running order and script.
 
@@ -98,8 +98,9 @@ js/data1.js         faculties and lessons: foundations, cards, coins, mentalism
 js/data2.js         lessons: close-up, mathematics, stage, showmanship, science
 js/data3.js         exams, hall of fame, timeline, library, glossary, media
 js/data4.js         the advanced schools: professional cards, close-up, mentalism, memory, the road to the stage
-js/labs.js          the fourteen interactive labs
+js/labs.js          the fifteen interactive labs
 js/stage.js         animated card demonstrations and stage diagrams
+js/media.js         verified YouTube demonstrations (title + channel) and library links
 js/app.js           state, language switch, router and pages
 js/fx.js            3D faculty ring, card tilt, scroll reveal, gold dust
 css/depth.css       3D stage, curtains, extruded type, card thickness
@@ -127,7 +128,9 @@ L("id", "faculty", level, minutes, "s", ["כותרת", "Title"], ["תקציר", 
 
 ## Credits and licences
 
-- **Video**: [Mixkit](https://mixkit.co/free-stock-video/magic-tricks/), Mixkit Stock Video Free License
+- **Demonstration videos**: YouTube creators, credited by title and channel beside every video; embedded only on press, through youtube-nocookie.com
+- **Books**: links to Archive.org (public domain) and Open Library records
+- **Ambient video**: [Mixkit](https://mixkit.co/free-stock-video/magic-tricks/), Mixkit Stock Video Free License
 - **Posters and photographs**: [Wikimedia Commons](https://commons.wikimedia.org/), public domain (1845 to 1915)
 - **Fonts**: Frank Ruhl Libre and Heebo, SIL Open Font License
 - **Lesson text**: written for this project. The methods taught are classics of the published literature
