@@ -98,7 +98,7 @@ const facCard = f => { const p = facPct(f.id);
   return `<a class="pcard fac" href="#/f/${f.id}"><span class="ph" data-s="${f.suit}"><img src="${f.img}" alt="" loading="lazy" onerror="this.remove()"><b>${f.suit}</b></span>
   <span class="bd"><h3>${esc(tx(f.t))}</h3><p>${esc(tx(f.d))}</p><span class="foot"><span class="bar-p"><i style="width:${p}%"></i></span><span>${inFac(f.id).length} ${t("lessons")}</span></span></span></a>`; };
 const video = (v, auto) => `<figure class="vid"><video src="${v.v}" poster="${v.p}" ${auto ? "autoplay" : 'preload="none" controls'} muted loop playsinline></video></figure>`;
-const posterFig = (p, i) => `<figure data-poster="${i}" tabindex="0" role="button" aria-label="${esc(tx(p.t))}"><img src="${p.src}" alt="${esc(tx(p.t))}" loading="lazy" onerror="this.closest('figure').remove()"><figcaption><span>${esc(tx(p.t))}</span><span>${p.y}</span></figcaption></figure>`;
+const posterFig = (p, i) => `<figure data-poster="${i}" tabindex="0" role="button" aria-label="${esc(tx(p.t))}"><img src="${p.src}" alt="${esc(tx(p.t))}" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption><span>${esc(tx(p.t))}</span><span>${p.y}</span></figcaption></figure>`;
 const head = (title, sub) => `<div class="wrap"><div class="crumbs"><a href="#/">${t("home")}</a></div><div class="lesson-h"><h1>${esc(title)}</h1>${sub ? `<p class="sum">${esc(sub)}</p>` : ""}</div></div>`;
 
 /* ── Pages ── */
@@ -240,7 +240,7 @@ function render() {
   $$("[data-diagram]", app).forEach(el => MA.diagram(el, el.dataset.diagram));
   $$("[data-lab]", app).forEach(el => MA.runLab(el, el.dataset.lab));
   stopTimer(true); window.scrollTo(0, 0); touchDay();
-  const h = $("h1", app); if (h) document.title = h.textContent.trim() + " · " + t("brand");
+  const h = route !== "home" && $("h1", app); if (h) document.title = h.textContent.trim() + " · " + t("brand");
 }
 MA.render = render;
 
