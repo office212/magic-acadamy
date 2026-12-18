@@ -34,6 +34,7 @@ const S = {
   fav: ["שמור למועדפים", "Save to favourites"], unfav: ["הסר מהמועדפים", "Remove from favourites"],
   demoH: ["הדגמה מונפשת", "Animated demonstration"], diagramH: ["שרטוט", "Diagram"], prev: ["הקודם", "Previous"], next: ["הבא", "Next"], play: ["נגן", "Play"], again: ["מההתחלה", "Restart"],
   ytH: ["הדגמות וידאו", "Video demonstrations"], yt: ["חפש הדגמות ביוטיוב", "Search demonstrations on YouTube"], ytP: ["נפתח בלשונית חדשה. השווה כמה מבצעים שונים.", "Opens in a new tab. Compare several performers."],
+  ytWatch: ["צפה בהדגמה", "Watch a demonstration"], ytOpen: ["פתח ביוטיוב", "Open on YouTube"], ytNote: ["הסרטונים מוזרמים מיוטיוב. השווה כמה מבצעים.", "Videos stream from YouTube. Compare several performers."], ytMethod: ["הדגמת וידאו", "Video demonstration"],
   tryLab: ["נסה במעבדה", "Try it in the lab"], watchH: ["צפה והתבונן", "Watch and observe"],
   exam: ["מבחן הפקולטה", "Faculty exam"], examP: ["חמש שאלות. ציון עובר: 4 מתוך 5.", "Five questions. Pass mark: 4 out of 5."], takeExam: ["גש למבחן", "Take the exam"], submit: ["הגש", "Submit"],
   passed: ["עברת", "Passed"], failed: ["עוד לא. חזור על השיעורים ונסה שוב.", "Not yet. Review the lessons and try again."], score: ["ציון", "Score"], retry: ["נסה שוב", "Try again"],
@@ -140,7 +141,9 @@ P.f = id => { const f = facById(id); if (!f) return P.home(); const ls = inFac(i
 P.l = id => { const l = byId(id); if (!l) return P.home(); const f = facById(l.fac), ls = inFac(l.fac), i = ls.indexOf(l), secret = l.kind === "s";
   const all = MA.lessons, gi = all.indexOf(l), pv = all[gi - 1], nx = all[gi + 1];
   const clip = MA.videos.find(v => v.fac === l.fac) || MA.videos[0];
-  const body = `${l.demo ? `<h2>${t("demoH")}</h2><div class="demo" data-demo="${l.demo}"></div>` : ""}
+  const vq = l.yt || (l.t[1] + " magic tutorial");
+  const vid = `<h2>${t("ytMethod")}</h2><div class="ytbox" data-q="${esc(vq)}"><div class="ytface"><button class="ytgo" aria-label="${t("ytWatch")}">▶</button><span>${t("ytWatch")}</span></div></div><p class="cap">${t("ytNote")} · <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(vq)}">${t("ytOpen")}</a></p>`;
+  const body = `${vid}${l.demo ? `<h2>${t("demoH")}</h2><div class="demo" data-demo="${l.demo}"></div>` : ""}
     ${l.diagram ? `<h2>${t("diagramH")}</h2><div class="diagram" data-diagram="${l.diagram}"></div>` : ""}
     <h2>${secret ? t("method") : t("ideas")}</h2><ol class="steps">${l.steps.map(s => `<li>${esc(tx(s))}</li>`).join("")}</ol>
     ${l.why ? `<h2>${t("why")}</h2><div class="note deep">${esc(tx(l.why))}</div>` : ""}
@@ -161,7 +164,6 @@ P.l = id => { const l = byId(id); if (!l) return P.home(); const f = facById(l.f
     <div class="box"><button class="btn ${st.done[l.id] ? "ghost" : ""}" style="width:100%" data-act="done" data-id="${l.id}">${st.done[l.id] ? "✓ " + t("done") : t("markDone")}</button>
       <button class="btn ghost sm" style="width:100%;margin-top:10px" data-act="fav" data-id="${l.id}">${st.fav.includes(l.id) ? "★ " + t("unfav") : "☆ " + t("fav")}</button></div>
     <div class="box"><h3>${t("watchH")}</h3>${video(clip)}<p class="cap">${esc(tx(clip.t))}. ${esc(tx(clip.d))}</p></div>
-    ${l.yt ? `<div class="box"><h3>${t("ytH")}</h3><p class="cap">${t("ytP")}</p><a class="btn sm ghost" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(l.yt)}">${t("yt")}</a></div>` : ""}
     <div class="box"><h3>${t("notes")}</h3><textarea data-note="${l.id}" placeholder="${t("notesPh")}">${esc(st.notes[l.id] || "")}</textarea></div>
   </aside></div>
   <div class="pn">${pv ? `<a class="btn ghost" href="#/l/${pv.id}">${t("prev")}: ${esc(tx(pv.t))}</a>` : "<span></span>"}${nx ? `<a class="btn ghost" href="#/l/${nx.id}">${t("next")}: ${esc(tx(nx.t))}</a>` : ""}</div></div>`; };
@@ -289,6 +291,7 @@ function lightbox(i) { const p = MA.posters[i], d = document.createElement("div"
 
 /* ── Events ── */
 document.addEventListener("click", e => {
+  const yg = e.target.closest(".ytgo"); if (yg) { const box = yg.closest(".ytbox"); box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed?listType=search&list=${encodeURIComponent(box.dataset.q)}&rel=0&modestbranding=1&autoplay=1" title="${esc(t("ytMethod"))}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen loading="lazy"></iframe>`; return; }
   const pf = e.target.closest("[data-poster]"); if (pf) return lightbox(+pf.dataset.poster);
   const fb = e.target.closest("[data-filter] button"); if (fb) { $$("button", fb.parentNode).forEach(b => b.setAttribute("aria-pressed", b === fb)); $$(".list .it").forEach(it => it.hidden = fb.dataset.f && it.dataset.fac !== fb.dataset.f); return; }
   const fl = e.target.closest(".flip"); if (fl) return fl.classList.toggle("on");
